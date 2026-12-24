@@ -18,6 +18,17 @@ O carrinho fica no aparelho em que foi criado; ele não é sincronizado entre ce
 
 O site mostra apenas ofertas aprovadas que estão dentro do período escolhido. Os dados ficam no Supabase, que é o serviço de banco de dados usado pelo projeto. O painel administrativo conversa com o mesmo banco, mas exige uma conta autorizada. O Netlify hospeda os arquivos do site e publica as atualizações quando recebe alterações do GitHub.
 
+## Como um encarte vira uma oferta no site
+
+O fluxo tem etapas separadas. Isso ajuda a entender por que uma imagem coletada pode ainda não aparecer na página:
+
+1. **Coleta dos encartes:** `coletar_encartes.ts` procura endereços de imagens dos encartes e salva cada endereço na tabela `publicacoes`. Ele coleta imagens, não preços.
+2. **Leitura da fila:** `ler_encartes.ts` pega uma publicação ainda não processada e transforma as informações da imagem em ofertas pendentes na tabela `ofertas`.
+3. **Revisão humana:** em `aprovar-encartes-cn/index.html`, a pessoa administradora confere os dados, corrige o que for necessário, informa a validade e aprova ou exclui cada oferta.
+4. **Exibição pública:** `encartes-cn/index.html` consulta somente ofertas aprovadas, dentro do período selecionado. Então elas podem aparecer na busca, comparação, carrinho e panorama.
+
+No ambiente Supabase atual, um job do Supabase Cron chama a função de coleta a cada três horas. Esse job encontra imagens e as coloca na fila; ele não chama a função de leitura. A leitura, revisão e aprovação são etapas separadas. Coletar um encarte, portanto, não publica automaticamente seus preços: eles só ficam disponíveis ao público depois da leitura, revisão e aprovação no painel.
+
 ## Arquivos do projeto
 
 ```text
@@ -42,7 +53,7 @@ O site mostra apenas ofertas aprovadas que estão dentro do período escolhido. 
 - `encartes-cn/` contém o site público e os arquivos do aplicativo instalável.
 - `aprovar-encartes-cn/` contém o painel administrativo. Ele pode ser publicado em um endereço separado.
 - Os arquivos `.sql` criam as tabelas e definem quem pode consultar ou alterar cada dado.
-- `coletar_encartes.ts` e `ler_encartes.ts` são scripts opcionais de processamento no Supabase. Eles não são necessários para abrir o site nem são executados automaticamente só por estarem no repositório.
+- `coletar_encartes.ts` e `ler_encartes.ts` são funções de processamento no Supabase. O job já configurado no Supabase Cron executa a coleta a cada três horas; essa configuração fica no projeto Supabase, não neste repositório. A função de leitura é separada e não é chamada por esse job.
 - As imagens PNG na pasta principal são opções de logo; os ícones usados pelo PWA estão dentro de `encartes-cn/icons/`.
 
 ## 1. Preparar o projeto no computador
@@ -127,31 +138,59 @@ Depois de criar seu próprio projeto Supabase, atualize as configurações nos a
 
 O site atual usa esses valores diretamente no código HTML; variáveis de ambiente configuradas no Netlify não substituem automaticamente os valores escritos ali. Faça a troca antes da publicação se estiver conectando a outro projeto Supabase.
 
-### Scripts opcionais no Supabase
+### Funções de coleta e processamento no Supabase
 
-Os dois arquivos TypeScript na pasta principal podem ser usados como funções de borda do Supabase (pequenos programas executados no servidor). A configuração desses scripts é opcional para o site público. Eles não são publicados nem agendados automaticamente ao configurar apenas o banco.
+Os dois arquivos TypeScript são funções de borda (programas executados no servidor, fora do navegador). No ambiente atual, o Supabase Cron chama `coletar-encartes` a cada três horas. Esse agendamento existe na configuração do projeto Supabase; não é criado pelos arquivos deste repositório. `ler-encartes` é outra função e não é chamada pelo job de coleta.
 
-Para preparar a estrutura que o Supabase CLI espera, instale o [Supabase CLI](https://supabase.com/docs/guides/cli) e, no PowerShell, rode na pasta do projeto:
+#### O que cada função faz
 
-```powershell
-New-Item -ItemType Directory -Force supabase\functions\coletar-encartes | Out-Null
-Copy-Item .\coletar_encartes.ts .\supabase\functions\coletar-encartes\index.ts
-New-Item -ItemType Directory -Force supabase\functions\ler-encartes | Out-Null
-Copy-Item .\ler_encartes.ts .\supabase\functions\ler-encartes\index.ts
-supabase login
-supabase link --project-ref SEU_PROJECT_REF
-supabase functions deploy coletar-encartes
-supabase functions deploy ler-encartes
-```
+- **`coletar_encartes.ts`:** consulta as fontes de cada mercado separadamente. Para o Nosso Atacarejo, lê o arquivo público de encartes ativos e guarda também as datas inicial e final convertidas para o fuso `America/Fortaleza`. Para o Atacadão Vicunha, procura no HTML do encarte mensal os endereços das imagens; as datas ficam vazias para serem informadas no painel. A função salva cada publicação usando o endereço da imagem como identificador único e ignora endereços já cadastrados. Se uma fonte falha, tenta continuar com a outra; o resultado informa o total encontrado e o total novo de cada mercado, e a resposta HTTP fica como erro (500) quando pelo menos uma fonte falhou.
+- **`ler_encartes.ts`:** exige o cabeçalho `x-cron-secret` com o valor secreto configurado no servidor. Cada chamada processa **uma** publicação: escolhe a mais antiga cujo `lida_em` ainda está vazio. As ofertas válidas são salvas como pendentes (`aprovada=false`). Se já houver ofertas pendentes dessa publicação por uma execução anterior incompleta, elas são removidas antes de salvar o novo resultado, evitando duplicação. Ao terminar, a função preenche `lida_em`. Se não houver trabalho, responde `Nada na fila`.
+- **Painel administrativo:** faz login pelo Supabase Auth, carrega a primeira publicação que tem ofertas pendentes e permite corrigir ou apagar as linhas. Ao publicar, grava as datas de validade e marca as ofertas como aprovadas.
+- **Página pública:** consulta a API do Supabase com a chave Publishable e mostra ofertas aprovadas. Ela não usa a chave Secret nem mostra ofertas pendentes.
 
-Esses scripts leem as variáveis `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY` e `CRON_SECRET`. O Supabase disponibiliza `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` às funções do projeto; configure os demais segredos no Supabase, por exemplo:
+#### Publicar as funções
 
-```powershell
-supabase secrets set GEMINI_API_KEY=VALOR_PRIVADO
-supabase secrets set CRON_SECRET=OUTRO_VALOR_LONGO_E_PRIVADO
-```
+1. Instale o [Supabase CLI](https://supabase.com/docs/guides/cli).
+2. Na pasta principal do projeto, prepare as pastas que o CLI espera e copie os dois arquivos:
 
-Substitua os exemplos pelos valores reais no terminal local; não os salve neste README ou em arquivos versionados. `CRON_SECRET` deve ser um valor longo e imprevisível. A função `ler-encartes` exige que a chamada inclua o mesmo valor no cabeçalho `x-cron-secret`. Os scripts não criam um agendamento: configure separadamente um agendador confiável para chamar as funções, com a autenticação exigida pelo Supabase e no intervalo desejado.
+   ```powershell
+   New-Item -ItemType Directory -Force supabase\functions\coletar-encartes | Out-Null
+   Copy-Item .\coletar_encartes.ts .\supabase\functions\coletar-encartes\index.ts
+   New-Item -ItemType Directory -Force supabase\functions\ler-encartes | Out-Null
+   Copy-Item .\ler_encartes.ts .\supabase\functions\ler-encartes\index.ts
+   ```
+
+3. Entre no CLI e conecte-o ao projeto Supabase:
+
+   ```powershell
+   supabase login
+   supabase link --project-ref SEU_PROJECT_REF
+   ```
+
+4. Configure os segredos de servidor. `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` são disponibilizados pelo Supabase no ambiente das funções. Configure no Supabase os outros valores necessários:
+
+   ```powershell
+   supabase secrets set GEMINI_API_KEY=VALOR_PRIVADO
+   supabase secrets set CRON_SECRET=OUTRO_VALOR_LONGO_E_PRIVADO
+   ```
+
+   Troque os exemplos pelos valores reais ao executar os comandos. Use um valor longo e imprevisível para `CRON_SECRET`; não salve os valores no README, no HTML, no GitHub ou em arquivos versionados. A chave `SUPABASE_SERVICE_ROLE_KEY` é privilegiada e deve permanecer somente no servidor.
+
+5. Publique cada função:
+
+   ```powershell
+   supabase functions deploy coletar-encartes
+   supabase functions deploy ler-encartes
+   ```
+
+#### Executar e manter a fila
+
+O job atual do Supabase Cron executa `coletar-encartes` a cada três horas. Ele não executa `ler-encartes`; por isso, uma publicação coletada pode aguardar na fila até que a função de leitura seja chamada separadamente. Para uma rodada manual, aguarde a coleta agendada ou chame `coletar-encartes`; depois chame `ler-encartes` uma vez para cada publicação nova, até receber `Nada na fila`. Use a ferramenta de teste das funções no painel do Supabase ou uma chamada autenticada com JWT válido, mantendo a verificação de JWT da função habilitada. Para `ler-encartes`, envie também `x-cron-secret` com o mesmo valor de `CRON_SECRET`. Não desabilite a verificação de JWT para contornar a autenticação.
+
+Se quiser automatizar também a leitura, configure um job separado no Supabase Cron ou outro agendador para chamar `ler-encartes` com a autenticação exigida. Guarde o JWT e o segredo em um cofre de segredos do agendador; nunca os coloque no site. Como `ler-encartes` trata uma publicação por chamada, o agendador deve chamá-la repetidamente enquanto houver itens na fila, ou usar uma rotina que faça essas chamadas de forma controlada. Defina a frequência conforme o volume e monitore respostas HTTP de erro. O job existente de três em três horas é o de coleta; este repositório não cria nem configura um job de leitura.
+
+O Netlify publica os arquivos estáticos do site e do painel, mas não publica nem agenda essas funções Supabase. Sempre que alterar os scripts TypeScript, publique-os novamente com `supabase functions deploy`.
 
 ## 3. Publicar o site no Netlify
 
