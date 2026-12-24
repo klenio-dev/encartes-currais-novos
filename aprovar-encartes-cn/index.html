@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprovar ofertas</title>
+<style>
+  :root {
+    --verde: #167447;
+    --verde-escuro: #105735;
+    --cinza-50: #f7f8f7;
+    --cinza-100: #eef0ee;
+    --cinza-500: #69736d;
+    --cinza-900: #202622;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--cinza-900);
+    background: var(--cinza-50);
+  }
+  .topo {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    color: #fff;
+    background: var(--verde-escuro);
+  }
+  .topo h1 { margin: 0; font-size: 20px; }
+  .marca-admin { display: flex; align-items: center; gap: 16px; }
+  .logo-mascara { width: 200px; height: 52px; overflow: hidden; border-radius: 11px; background: #fff; }
+  .logo-mascara img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  main { width: min(1400px, calc(100% - 32px)); margin: 24px auto; }
+  input, select, button { font: inherit; }
+  input, select {
+    min-height: 42px;
+    border: 1px solid #dce2dd;
+    border-radius: 10px;
+    background: #fff;
+  }
+  input { width: 100%; padding: 9px 10px; }
+  select { width: 100%; padding: 9px 10px; }
+  button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 14px;
+    background: var(--verde);
+    color: #fff;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: wait; }
+  #entrada {
+    width: min(420px, 100%);
+    margin: 64px auto;
+    padding: 24px;
+    border: 1px solid #e2e6e3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(27, 59, 41, .08);
+  }
+  #entrada h2 { margin: 0 0 18px; }
+  #entrada p { margin: 0 0 12px; }
+  #entrada button { width: 100%; }
+  .painel-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  #titulo { margin: 0; font-size: 18px; }
+  .datas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .datas input { width: 145px; }
+  .linha {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(420px, 1.1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .imagem, .ofertas { max-height: calc(100vh - 210px); overflow: auto; }
+  .imagem {
+    border: 1px solid #e2e6e3;
+    border-radius: 14px;
+    background: #fff;
+  }
+  .imagem img { display: block; width: 100%; border-radius: 14px; }
+  .ofertas { display: grid; gap: 8px; padding-right: 4px; }
+  .oferta {
+    display: grid;
+    grid-template-columns: 2fr 1fr 0.75fr 0.65fr 0.75fr 0.75fr auto;
+    gap: 7px;
+    align-items: end;
+    border: 1px solid #e2e6e3;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+  }
+  .oferta input, .oferta select { min-height: 38px; }
+  .oferta button { min-height: 38px; padding: 8px 10px; background: #a33c32; }
+  .duvida {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    color: #8a4b08;
+    font-size: 13px;
+  }
+  #aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    z-index: 10;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  #aviso:not(:empty) {
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: var(--cinza-900);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+  }
+  @media (max-width: 900px) {
+    .linha { grid-template-columns: 1fr; }
+    .imagem, .ofertas { max-height: none; }
+    .oferta { grid-template-columns: 2fr 1fr 1fr; }
+  }
+  @media (max-width: 580px) {
+    main { width: calc(100% - 20px); margin-top: 12px; }
+    .topo { height: 60px; padding: 0 16px; }
+    .topo h1 { font-size: 17px; }
+    .marca-admin { gap: 10px; }
+    .logo-mascara { width: 132px; height: 40px; }
+    .painel-cabecalho { align-items: flex-start; flex-direction: column; }
+    .datas { width: 100%; }
+    .datas input { width: calc(50% - 4px); }
+    #publicar { width: 100%; }
+    .oferta { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca-admin">
+    <div class="logo-mascara"><img src="https://drive.google.com/thumbnail?id=1rF4suig5xVcE1VppEU9LMVPRvFp3bLMg&amp;sz=w600" alt="Economia"></div>
+    <h1>Aprovar ofertas</h1>
+  </div>
+</header>
+<main>
+
+<div id="entrada">
+  <h2>Entrar no painel</h2>
+  <p><input id="chave" placeholder="Chave publicável (publishable)" autocomplete="off"></p>
+  <p><input id="email" type="email" placeholder="E-mail"></p>
+  <p><input id="senha" type="password" placeholder="Senha"></p>
+  <button id="entrar">Entrar</button>
+</div>
+
+<div id="painel" hidden>
+  <div class="painel-cabecalho">
+    <p id="titulo"></p>
+    <div class="datas">
+      <input id="inicio" type="date" aria-label="Data inicial">
+      <span>até</span>
+      <input id="fim" type="date" aria-label="Data final">
+      <button id="publicar">Publicar ofertas</button>
+    </div>
+  </div>
+  <div class="linha">
+    <div class="imagem"><a id="link" target="_blank"><img id="foto" alt="Encarte"></a></div>
+    <div class="ofertas" id="lista"></div>
+  </div>
+</div>
+<p id="aviso"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const URL_PROJETO = "https://ducoixgabhquvoqdayqo.supabase.co";
+const $ = (id) => document.getElementById(id);
+const aviso = (t) => ($("aviso").textContent = t);
+let db, atuais = [];
+
+try { $("chave").value = localStorage.getItem("chave") || ""; } catch {}
+
+$("entrar").onclick = async () => {
+  const chave = $("chave").value.trim();
+  if (!chave || chave.startsWith("sb_secret_")) return aviso("Use a chave publicável, nunca a secreta.");
+  db = supabase.createClient(URL_PROJETO, chave);
+  const { error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(), password: $("senha").value });
+  if (error) return aviso("Não entrou: " + error.message);
+  try { localStorage.setItem("chave", chave); } catch {}
+  $("entrada").hidden = true;
+  carregar();
+};
+
+function campo(tipo, valor, dica) {
+  const e = document.createElement("input");
+  e.type = tipo; e.value = valor ?? ""; e.placeholder = dica;
+  if (tipo === "number") e.step = "any";
+  return e;
+}
+function escolha(valor, opcoes) {
+  const s = document.createElement("select");
+  for (const o of opcoes) s.add(new Option(o || "—", o));
+  s.value = valor ?? "";
+  return s;
+}
+
+async function carregar() {
+  aviso("Carregando...");
+  $("painel").hidden = true;
+  const { data: primeira, error } = await db.from("ofertas")
+    .select("publicacao_id").eq("aprovada", false).order("publicacao_id").limit(1);
+  if (error) return aviso(error.message);
+  if (!primeira.length) return aviso("Nada para aprovar. Se esperava ofertas, confira o e-mail e o SQL de permissões.");
+
+  const id = primeira[0].publicacao_id;
+  const [pub, ofertas] = await Promise.all([
+    db.from("publicacoes").select("*, mercados(nome)").eq("id", id).single(),
+    db.from("ofertas").select("*").eq("publicacao_id", id).eq("aprovada", false).order("id")
+  ]);
+  if (pub.error || ofertas.error) return aviso((pub.error || ofertas.error).message);
+
+  $("titulo").textContent = `${pub.data.mercados.nome}: ${ofertas.data.length} ofertas`;
+  $("foto").src = $("link").href = pub.data.url_imagem;
+  $("inicio").value = pub.data.validade_inicio ?? "";
+  $("fim").value = pub.data.validade_fim ?? "";
+  $("lista").replaceChildren();
+  atuais = ofertas.data.map(criarLinha);
+  $("painel").hidden = false;
+  aviso("");
+}
+
+function criarLinha(o) {
+  const caixa = document.createElement("div");
+  caixa.className = "oferta";
+  const c = {
+    produto: campo("text", o.produto, "Produto"),
+    marca: campo("text", o.marca, "Marca"),
+    quantidade: campo("number", o.quantidade, "Qtd"),
+    unidade: escolha(o.unidade, ["", "g", "kg", "ml", "l"]),
+    preco: campo("number", o.preco, "Preço"),
+    preco_por: escolha(o.preco_por, ["unidade", "kg"])
+  };
+  const apagar = document.createElement("button");
+  apagar.textContent = "Apagar";
+  const linha = { id: o.id, c };
+  apagar.onclick = async () => {
+    if (!confirm("Apagar esta oferta?")) return;
+    const { error } = await db.from("ofertas").delete().eq("id", o.id);
+    if (error) return aviso(error.message);
+    caixa.remove();
+    atuais = atuais.filter((x) => x !== linha);
+    if (!atuais.length) carregar();
+  };
+  caixa.append(...Object.values(c), apagar);
+  if (o.duvida) {
+    const p = document.createElement("p");
+    p.className = "duvida"; p.textContent = "Dúvida: " + o.duvida;
+    caixa.append(p);
+  }
+  $("lista").append(caixa);
+  return linha;
+}
+
+$("publicar").onclick = async () => {
+  const inicio = $("inicio").value, fim = $("fim").value;
+  if (!inicio || !fim || fim < inicio) return aviso("Preencha as datas de validade.");
+  if (atuais.some(({ c }) => !c.produto.value.trim() || !(Number(c.preco.value) > 0)))
+    return aviso("Há oferta sem produto ou sem preço.");
+  if (!confirm(`Publicar ${atuais.length} ofertas?`)) return;
+  $("publicar").disabled = true;
+  const respostas = await Promise.all(atuais.map(({ id, c }) =>
+    db.from("ofertas").update({
+      produto: c.produto.value.trim(),
+      marca: c.marca.value.trim() || null,
+      quantidade: Number(c.quantidade.value) || null,
+      unidade: c.unidade.value || null,
+      preco: Number(c.preco.value),
+      preco_por: c.preco_por.value,
+      validade_inicio: inicio,
+      validade_fim: fim,
+      aprovada: true
+    }).eq("id", id).select("id")));
+  $("publicar").disabled = false;
+  const falha = respostas.find((r) => r.error || !r.data.length);
+  if (falha) return aviso("Alguma oferta não foi salva: " + (falha.error?.message ?? "sem permissão"));
+  carregar();
+};
+</script>
+</body>
+</html>

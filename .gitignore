@@ -1,0 +1,12 @@
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+
+# Dependências e arquivos de execução
+node_modules/
+.netlify/
+supabase/.temp/
+supabase/.branches/
+Thumbs.db
+.DS_Store

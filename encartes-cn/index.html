@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofertas de Currais Novos</title>
+<meta name="theme-color" content="#105735">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<style>
+  :root {
+    color-scheme: light;
+    --verde: #167447;
+    --verde-escuro: #105735;
+    --verde-claro: #eaf6ef;
+    --cinza-50: #f7f8f7;
+    --cinza-100: #eef0ee;
+    --cinza-500: #69736d;
+    --cinza-900: #202622;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--cinza-900);
+    background: var(--cinza-50);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    color: #fff;
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+  }
+  .topo, main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  .topo { padding: 28px 0 38px; }
+  .topo-conteudo { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .marca { display: flex; align-items: center; gap: 16px; }
+  .logo-mascara { width: 220px; height: 58px; flex: none; overflow: hidden; border-radius: 12px; background: #fff; }
+  .logo-mascara img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .instalar-app-wrap { flex: none; text-align: right; }
+  .instalar-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 11px;
+    padding: 9px 13px;
+    background: #fff;
+    color: var(--verde-escuro);
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  .instalar-app svg { width: 18px; height: 18px; }
+  .instalar-app:hover { background: var(--verde-claro); }
+  h1 { margin: 0; font-size: clamp(22px, 4vw, 32px); }
+  .subtitulo { margin: 5px 0 0; color: rgba(255, 255, 255, .78); }
+  main { padding-bottom: 48px; }
+  .busca {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 220px 300px;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid rgba(32, 38, 34, .08);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(27, 59, 41, .12);
+  }
+  .campo-busca { position: relative; }
+  .campo-busca span { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--cinza-500); }
+  .campo-busca input { padding: 12px 82px 12px 44px; }
+  .data-filtro label { display: block; margin: 0 0 4px 2px; color: var(--cinza-500); font-size: 11px; font-weight: 700; }
+  .periodo-filtro > label { display: block; margin: 0 0 4px 2px; color: var(--cinza-500); font-size: 11px; font-weight: 700; }
+  .periodo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .periodo label { color: var(--cinza-500); font-size: 11px; }
+  .periodo input { min-height: 42px; padding: 8px; margin-top: 3px; }
+  input, select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #dde2de;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--cinza-900);
+    font: inherit;
+  }
+  input { padding: 12px; }
+  select { padding: 12px 38px 12px 14px; }
+  input:focus, select:focus { outline: 3px solid rgba(22, 116, 71, .14); border-color: var(--verde); }
+  .limpar {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    display: none;
+    width: 32px;
+    height: 32px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: var(--cinza-100);
+    color: var(--cinza-900);
+    cursor: pointer;
+  }
+  .limpar.visible { display: grid; place-items: center; }
+  .voz {
+    position: absolute;
+    right: 44px;
+    top: 50%;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cinza-500);
+    cursor: pointer;
+  }
+  .voz:hover { background: var(--cinza-100); color: var(--verde-escuro); }
+  .voz.ouvindo { background: #b42318; color: #fff; }
+  .voz:disabled { color: #a0a8a3; cursor: not-allowed; }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 24px 2px 12px;
+  }
+  .abas {
+    position: sticky;
+    top: var(--altura-cabecalho-fixo, 0px);
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid #dfe4e0;
+    margin-bottom: 16px;
+    background: var(--cinza-50);
+    box-shadow: 0 5px 12px rgba(27, 59, 41, .06);
+  }
+  .aba {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--cinza-500);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .aba svg { width: 18px; height: 18px; flex: none; }
+  .aba.ativa { border-bottom-color: var(--verde); color: var(--verde-escuro); }
+  .abas { flex-wrap: wrap; }
+  .aba-contagem { margin-left: 4px; border-radius: 99px; padding: 2px 7px; background: var(--cinza-100); font-size: 12px; }
+  .nota-comparacao { margin: -4px 0 14px; color: var(--cinza-500); font-size: 13px; }
+  .periodo-comparacao { display: block; margin-top: 5px; color: var(--verde-escuro); font-weight: 700; }
+  #panorama { display: grid; gap: 16px; }
+  .panorama-cabecalho h2 { margin: 0; font-size: 22px; }
+  .panorama-cabecalho p { margin: 5px 0 0; color: var(--cinza-500); font-size: 13px; }
+  #periodo-panorama { color: var(--verde-escuro); font-weight: 700; }
+  .indicadores-panorama { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .indicador-panorama {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e2e6e3;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(27, 59, 41, .04);
+  }
+  .indicador-panorama svg { display: block; width: 21px; height: 21px; margin-bottom: 9px; color: var(--verde); }
+  .indicador-valor { display: block; overflow-wrap: anywhere; color: var(--verde); font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.15; }
+  .indicador-titulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 7px 0 3px; }
+  .indicador-panorama h3 { margin: 0; font-size: 14px; }
+  .indicador-expandir {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    place-items: center;
+    border: 1px solid #dce2dd;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--verde-escuro);
+    cursor: pointer;
+  }
+  .indicador-expandir:hover { background: var(--verde-claro); }
+  .indicador-expandir:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+  .indicador-expandir svg { width: 16px; height: 16px; margin: 0; transition: transform .18s ease; }
+  .indicador-expandir[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .indicador-panorama p { margin: 0; color: var(--cinza-500); font-size: 12px; line-height: 1.4; }
+  .panorama-detalhe { max-height: 260px; overflow-y: auto; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--cinza-100); }
+  .panorama-detalhe-linha { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--cinza-100); font-size: 12px; line-height: 1.4; }
+  .panorama-detalhe-linha:last-child { border-bottom: 0; }
+  .panorama-detalhe-linha strong { color: var(--verde-escuro); }
+  .panorama-detalhe-linha span, .panorama-detalhe-linha small { color: var(--cinza-500); }
+  .panorama-detalhe-titulo { display: block; margin: 8px 0 4px; font-size: 12px; }
+  .panorama-detalhe-titulo:first-child { margin-top: 0; }
+  .panorama-detalhe-nota { margin-bottom: 8px !important; }
+  .ranking-item { margin-top: 12px; }
+  .ranking-item:first-child { margin-top: 0; }
+  .ranking-etiqueta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 13px; }
+  .ranking-etiqueta strong:last-child { flex: none; }
+  .ranking-item small { display: block; margin-bottom: 6px; color: var(--cinza-500); font-size: 11px; line-height: 1.4; }
+  .ranking-trilho { height: 9px; overflow: hidden; border-radius: 99px; background: var(--cinza-100); }
+  .ranking-barra { height: 100%; min-width: 3px; border-radius: inherit; background: var(--verde); }
+  #aviso { margin: 0; color: var(--cinza-500); font-size: 14px; }
+  #lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .oferta {
+    display: flex;
+    min-width: 0;
+    min-height: 176px;
+    flex-direction: column;
+    padding: 18px;
+    border: 1px solid #e2e6e3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(27, 59, 41, .04);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .oferta:hover {
+    transform: translateY(-2px);
+    border-color: #cbd9d1;
+    box-shadow: 0 10px 24px rgba(27, 59, 41, .09);
+  }
+  .produto { font-weight: 750; line-height: 1.25; }
+  .detalhe { margin-top: 5px; color: var(--cinza-500); font-size: 13px; }
+  .precos { margin-top: auto; padding: 16px 0 14px; }
+  .preco { color: var(--verde); font-size: clamp(26px, 4vw, 34px); font-weight: 800; line-height: 1; }
+  .por-medida { margin-top: 6px; color: var(--cinza-500); font-size: 13px; }
+  .rodape { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; border-top: 1px solid var(--cinza-100); padding-top: 12px; }
+  .mercado { min-width: 0; color: var(--cinza-500); font-size: 12px; line-height: 1.35; }
+  .mercado strong { display: block; overflow: hidden; color: var(--cinza-900); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .fonte { flex: none; color: var(--verde); font-size: 13px; font-weight: 750; text-decoration: none; }
+  .fonte:hover { text-decoration: underline; }
+  #comparacoes { display: grid; gap: 14px; }
+  .comparacao {
+    padding: 18px;
+    border: 1px solid #e2e6e3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(27, 59, 41, .04);
+  }
+  .comparacao-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .comparacao h2 { margin: 0; font-size: 18px; }
+  .comparacao-medida { margin-top: 4px; color: var(--cinza-500); font-size: 13px; }
+  .economia { flex: none; color: var(--verde); font-size: 13px; font-weight: 750; }
+  .comparacao-linhas { display: grid; gap: 8px; }
+  .comparacao-linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, auto) minmax(100px, auto) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--cinza-100);
+    border-radius: 11px;
+  }
+  .comparacao-linha.melhor { border-color: #b9dfc8; background: var(--verde-claro); }
+  .comparacao-mercado strong { display: block; }
+  .comparacao-mercado small { display: block; color: var(--cinza-500); }
+  .comparacao-valor { text-align: right; font-weight: 750; }
+  .comparacao-unitario { color: var(--cinza-500); text-align: right; font-size: 13px; }
+  .controle-comparacao { display: flex; align-items: center; gap: 6px; }
+  .controle-comparacao label { display: flex; align-items: center; gap: 4px; color: var(--cinza-500); font-size: 11px; }
+  .controle-comparacao input { width: 64px; min-height: 34px; padding: 5px; }
+  .botao-comparacao {
+    min-height: 34px;
+    border: 1px solid #cbd9d1;
+    border-radius: 8px;
+    padding: 6px 9px;
+    background: #fff;
+    color: var(--verde-escuro);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .botao-comparacao:hover { background: var(--verde-claro); }
+  .vazio {
+    grid-column: 1 / -1;
+    padding: 48px 20px;
+    border: 1px dashed #ccd5cf;
+    border-radius: 16px;
+    text-align: center;
+    color: var(--cinza-500);
+  }
+  .orcamento-cabecalho { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+  .orcamento-cabecalho h2 { margin: 0; font-size: 18px; }
+  .orcamento-cabecalho p { margin: 4px 0 0; color: var(--cinza-500); font-size: 13px; }
+  .seletor-orcamento { width: min(320px, 100%); }
+  .seletor-orcamento label { display: block; margin: 0 0 5px 2px; color: var(--cinza-500); font-size: 12px; font-weight: 700; }
+  .orcamento-layout { display: block; }
+  .controle-adicao { display: flex; align-items: end; gap: 8px; margin-top: 12px; }
+  .controle-adicao label { display: grid; gap: 4px; color: var(--cinza-500); font-size: 11px; font-weight: 700; }
+  .controle-adicao input { width: 78px; min-height: 40px; padding: 7px; }
+  .botao-adicionar { flex: 1; min-height: 40px; border: 0; border-radius: 10px; padding: 9px 12px; background: var(--verde); color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+  .carrinho {
+    position: static;
+    padding: 18px;
+    border: 1px solid #e2e6e3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(27, 59, 41, .05);
+  }
+  .carrinho-cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--cinza-100); }
+  .carrinho-cabecalho h3 { margin: 0; font-size: 17px; }
+  .carrinho-vazio { margin: 16px 0; color: var(--cinza-500); font-size: 14px; }
+  .item-carrinho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--cinza-100); }
+  .item-carrinho strong { display: block; font-size: 13px; }
+  .item-carrinho small { color: var(--cinza-500); }
+  .item-subtotal { text-align: right; font-size: 13px; font-weight: 750; }
+  .comparacao-carrinho {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 3px;
+    margin-top: 4px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .comparacao-carrinho strong { font-size: 12px; }
+  .comparacao-carrinho small { color: var(--cinza-500); }
+  .controles-qtd { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+  .controles-qtd button, .remover-item, .limpar-carrinho {
+    min-width: 30px; min-height: 30px; border: 1px solid #dce2dd; border-radius: 8px;
+    padding: 3px 8px; background: #fff; color: var(--cinza-900); font: inherit; cursor: pointer;
+  }
+  .controles-qtd span { min-width: 48px; text-align: center; font-size: 13px; }
+  .remover-item { color: #9e352d; }
+  .total-orcamento { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; font-weight: 800; }
+  .nota-carrinho, #aviso-carrinho { margin: 10px 0 0; color: var(--cinza-500); font-size: 12px; line-height: 1.4; }
+  .limpar-carrinho { width: 100%; margin-top: 12px; }
+  .limpar-carrinho:disabled { color: var(--cinza-500); cursor: not-allowed; opacity: .65; }
+  @media (max-width: 840px) {
+    .busca { grid-template-columns: minmax(0, 1fr) 220px; }
+    .periodo-filtro { grid-column: 1 / -1; }
+    #lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .indicadores-panorama { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    .topo, main { width: min(100% - 24px, 1120px); }
+    .topo { padding: 20px 0 38px; }
+    .topo-conteudo { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .instalar-app-wrap { text-align: left; }
+    .abas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+    .aba { justify-content: center; gap: 6px; padding: 8px 4px; font-size: 14px; }
+    .busca { grid-template-columns: 1fr; }
+    .periodo-filtro { grid-column: auto; }
+    #lista { grid-template-columns: 1fr; }
+    .oferta { min-height: 160px; }
+    .comparacao { padding: 14px; }
+    .comparacao-linha { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+    .comparacao-mercado { grid-column: 1 / -1; }
+    .comparacao-valor { grid-column: 1 / 2; text-align: left; }
+    .comparacao-unitario { grid-column: 2 / 3; text-align: left; }
+    .controle-comparacao { grid-column: 1 / -1; grid-row: 3; justify-self: end; }
+    .economia { font-size: 12px; }
+    .indicadores-panorama { grid-template-columns: 1fr; }
+    .orcamento-cabecalho { align-items: stretch; flex-direction: column; }
+    .seletor-orcamento { width: 100%; }
+    .logo-mascara { width: 152px; height: 42px; }
+    .marca { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="topo-conteudo">
+      <div class="marca">
+        <div class="logo-mascara"><img src="https://drive.google.com/thumbnail?id=1rF4suig5xVcE1VppEU9LMVPRvFp3bLMg&amp;sz=w600" alt="Economia"></div>
+        <div>
+          <h1>Ofertas de Currais Novos</h1>
+          <p class="subtitulo">Compare preços dos encartes da região</p>
+        </div>
+      </div>
+      <div class="instalar-app-wrap">
+        <button id="instalar-app" class="instalar-app" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5"></path><path d="M5 16v4h14v-4"></path>
+          </svg>
+          <span>Instalar aplicativo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="busca" aria-label="Filtros de busca">
+    <div class="campo-busca">
+      <span aria-hidden="true">⌕</span>
+      <input id="busca" type="search" autocomplete="off" placeholder="O que você procura? Ex.: arroz" aria-label="Buscar produto">
+      <button id="voz" class="voz" type="button" aria-label="Buscar por voz" aria-pressed="false" title="Buscar por voz">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+          <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"></path>
+        </svg>
+      </button>
+      <button id="limpar" class="limpar" type="button" aria-label="Limpar busca">×</button>
+    </div>
+    <div id="filtro-mercado">
+      <select id="mercado" aria-label="Filtrar por mercado">
+        <option value="">Todos os mercados</option>
+      </select>
+    </div>
+    <div class="periodo-filtro">
+      <label>Período de validade</label>
+      <div class="periodo">
+        <label>De<input id="data-inicio" type="date" aria-label="Início do período de validade"></label>
+        <label>Até<input id="data-fim" type="date" aria-label="Fim do período de validade"></label>
+      </div>
+    </div>
+  </section>
+  <div class="toolbar">
+    <p id="aviso" role="status" aria-live="polite">Carregando ofertas...</p>
+  </div>
+  <nav class="abas" aria-label="Modo de visualização">
+    <button id="aba-ofertas" class="aba ativa" type="button" aria-pressed="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 13 11 22 2 13V4h9z"></path><circle cx="7" cy="9" r="1"></circle>
+      </svg>
+      <span>Ofertas</span>
+    </button>
+    <button id="aba-comparar" class="aba" type="button" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path><path d="M8 15v3M13 10v8M18 5v13"></path>
+      </svg>
+      <span>Comparar preços</span>
+    </button>
+    <button id="aba-orcamento" class="aba" type="button" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"></path>
+        <circle cx="10" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle>
+      </svg>
+      <span>Carrinho</span><span id="contagem-carrinho" class="aba-contagem">0</span>
+    </button>
+    <button id="aba-panorama" class="aba" type="button" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path><path d="m7 14 4-4 4 3 5-7"></path>
+      </svg>
+      <span>Panorama</span>
+    </button>
+  </nav>
+  <p id="nota-comparacao" class="nota-comparacao" hidden>
+    Exibimos produtos semelhantes encontrados em pelo menos dois mercados, com até os cinco menores preços por tipo. Marcas e embalagens podem variar; os preços usam a mesma base.
+    <span id="periodo-comparacao" class="periodo-comparacao"></span>
+  </p>
+  <div id="lista"></div>
+  <div id="comparacoes" hidden></div>
+  <section id="panorama" hidden aria-labelledby="titulo-panorama">
+    <div class="panorama-cabecalho">
+      <h2 id="titulo-panorama">Panorama</h2>
+      <p>Indicadores do período selecionado · <span id="periodo-panorama"></span></p>
+    </div>
+    <div class="indicadores-panorama">
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10h18l-2 10H5L3 10Z"></path><path d="m3 10 3-6h12l3 6M8 14v3m4-3v3m4-3v3"></path>
+        </svg>
+        <strong id="panorama-mais-ofertas" class="indicador-valor">—</strong>
+        <div class="indicador-titulo">
+          <h3>Mais ofertas</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Mais ofertas" aria-expanded="false" aria-controls="detalhes-panorama-mais-ofertas" aria-label="Mostrar detalhes de Mais ofertas">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-mercado-ofertas">Mercado com mais ofertas no período</p>
+        <div id="detalhes-panorama-mais-ofertas" class="panorama-detalhe" hidden></div>
+      </article>
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19V5m0 14h17"></path><path d="M8 15v-4m5 4V7m5 8V3"></path>
+        </svg>
+        <strong id="panorama-total-ofertas" class="indicador-valor">0</strong>
+        <div class="indicador-titulo">
+          <h3>Ofertas no período</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Ofertas no período" aria-expanded="false" aria-controls="detalhes-panorama-total-ofertas" aria-label="Mostrar detalhes de Ofertas no período">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-total-ofertas-detalhe">Ofertas encontradas com os filtros atuais</p>
+        <div id="detalhes-panorama-total-ofertas" class="panorama-detalhe" hidden></div>
+      </article>
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"></path>
+        </svg>
+        <strong id="panorama-menor-preco" class="indicador-valor">—</strong>
+        <div class="indicador-titulo">
+          <h3>Menor preço</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Menor preço" aria-expanded="false" aria-controls="detalhes-panorama-menor-preco" aria-label="Mostrar detalhes de Menor preço">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-mercado-menor">Vitórias entre produtos semelhantes</p>
+        <div id="detalhes-panorama-menor-preco" class="panorama-detalhe" hidden></div>
+      </article>
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 17 6-6 4 4 8-8"></path><path d="M15 7h6v6"></path>
+        </svg>
+        <strong id="panorama-economia" class="indicador-valor">—</strong>
+        <div class="indicador-titulo">
+          <h3>Maior economia</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Maior economia" aria-expanded="false" aria-controls="detalhes-panorama-economia" aria-label="Mostrar detalhes de Maior economia">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-economia-detalhe">Maior diferença por produto e medida</p>
+        <div id="detalhes-panorama-economia" class="panorama-detalhe" hidden></div>
+      </article>
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M9 3.5c2 2.2 3 5 3 8.5s-1 6.3-3 8.5m6-17c-2 2.2-3 5-3 8.5s1 6.3 3 8.5"></path>
+        </svg>
+        <strong id="panorama-mercados" class="indicador-valor">0</strong>
+        <div class="indicador-titulo">
+          <h3>Mercados analisados</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Mercados analisados" aria-expanded="false" aria-controls="detalhes-panorama-mercados" aria-label="Mostrar detalhes de Mercados analisados">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-mercados-detalhe">Participantes das comparações</p>
+        <div id="detalhes-panorama-mercados" class="panorama-detalhe" hidden></div>
+      </article>
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7" cy="17" r="3"></circle><circle cx="17" cy="7" r="3"></circle><path d="m19 5-14 14"></path>
+        </svg>
+        <strong id="panorama-diferenca-tipica" class="indicador-valor">—</strong>
+        <div class="indicador-titulo">
+          <h3>Diferença típica</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Diferença típica" aria-expanded="false" aria-controls="detalhes-panorama-diferenca" aria-label="Mostrar detalhes de Diferença típica">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-diferenca-detalhe">Mediana da diferença percentual nos produtos comparáveis</p>
+        <div id="detalhes-panorama-diferenca" class="panorama-detalhe" hidden></div>
+      </article>
+      <article class="indicador-panorama">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18m-13 4h3m-3 3h6"></path>
+        </svg>
+        <strong id="panorama-proximo-vencimento" class="indicador-valor">—</strong>
+        <div class="indicador-titulo">
+          <h3>Próximo vencimento</h3>
+          <button class="indicador-expandir" type="button" data-panorama-toggle data-indicador="Próximo vencimento" aria-expanded="false" aria-controls="detalhes-panorama-vencimento" aria-label="Mostrar detalhes de Próximo vencimento">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <p id="panorama-vencimento-detalhe">Validade mais próxima entre as ofertas vigentes hoje</p>
+        <div id="detalhes-panorama-vencimento" class="panorama-detalhe" hidden></div>
+      </article>
+    </div>
+  </section>
+  <section id="orcamento" hidden>
+    <div class="orcamento-cabecalho">
+      <div>
+        <h2>Seu carrinho</h2>
+        <p>Confira os produtos adicionados. Para incluir outros, use as abas Ofertas ou Comparar preços.</p>
+      </div>
+      <div class="seletor-orcamento">
+        <label for="mercado-orcamento">Mercado</label>
+        <select id="mercado-orcamento">
+          <option value="">Escolha um mercado</option>
+        </select>
+      </div>
+    </div>
+    <div class="orcamento-layout">
+      <aside class="carrinho" aria-label="Carrinho de compras">
+        <div class="carrinho-cabecalho">
+          <h3>Seu carrinho</h3>
+          <span id="itens-contagem">0 itens</span>
+        </div>
+        <div class="total-orcamento"><span>Total estimado</span><span id="total-orcamento">R$ 0,00</span></div>
+        <p class="nota-carrinho">Estimativa baseada nos preços da oferta e salva neste navegador. Para produtos vendidos por kg, a quantidade do carrinho é em kg.</p>
+        <button id="limpar-carrinho" class="limpar-carrinho" type="button">Limpar este carrinho</button>
+        <p id="aviso-carrinho" role="status" aria-live="polite"></p>
+        <div id="itens-carrinho"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script>
+const CHAVE = "sb_publishable_Sf59jGKn2pUhYQQ3q_TpuQ_5CkW1h5x"; // sb_publishable_...
+const API = "https://ducoixgabhquvoqdayqo.supabase.co/rest/v1/ofertas";
+const $ = (id) => document.getElementById(id);
+const reais = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const simples = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const dataBr = (d) => d.split("-").reverse().join("/");
+let ofertas = [];
+let numeroCarregamento = 0;
+
+// Preço por kg ou litro, para comparar embalagens diferentes
+function porMedida(o) {
+  if (o.preco_por === "kg") return { valor: o.preco, medida: "kg" };
+  if (!o.quantidade || !o.unidade) return null;
+  const fator = o.unidade === "g" || o.unidade === "ml" ? 1000 : 1;
+  const medida = o.unidade === "g" || o.unidade === "kg" ? "kg" : "L";
+  return { valor: o.preco * fator / o.quantidade, medida };
+}
+
+function linha(tag, texto, classe) {
+  const e = document.createElement(tag);
+  e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+}
+
+let modo = "ofertas";
+let erroPersistencia = "";
+
+function restaurarCarrinhos() {
+  try {
+    const salvo = localStorage.getItem("encartes-orcamentos-v1");
+    if (!salvo) return Object.create(null);
+    const dados = JSON.parse(salvo);
+    if (!dados || typeof dados !== "object" || Array.isArray(dados))
+      throw new Error("Formato inválido");
+    const restaurados = Object.create(null);
+    for (const [mercado, itens] of Object.entries(dados)) {
+      if (Array.isArray(itens)) {
+        restaurados[mercado] = itens.filter((item) =>
+          item && item.oferta && Number(item.quantidade) > 0
+        ).map((item) => ({
+          id: String(item.id),
+          oferta: item.oferta,
+          quantidade: Number(item.quantidade),
+        }));
+      }
+    }
+    return restaurados;
+  } catch {
+    erroPersistencia = "Não foi possível restaurar o carrinho salvo neste navegador.";
+    return Object.create(null);
+  }
+}
+
+let carrinhos = restaurarCarrinhos();
+
+function salvarCarrinhos() {
+  try {
+    localStorage.setItem("encartes-orcamentos-v1", JSON.stringify(carrinhos));
+    erroPersistencia = "";
+  } catch {
+    erroPersistencia = "Não foi possível salvar o carrinho neste navegador.";
+  }
+}
+
+function ordenarOfertas(lista) {
+  return lista.sort((a, b) =>
+    (porMedida(a)?.valor ?? Infinity) - (porMedida(b)?.valor ?? Infinity) || a.preco - b.preco);
+}
+
+function entradaQuantidade(o) {
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = o.preco_por === "kg" ? "0.1" : "1";
+  input.step = o.preco_por === "kg" ? "0.1" : "1";
+  input.value = "1";
+  input.required = true;
+  input.dataset.addQuantity = "true";
+  input.setAttribute("aria-label", `Quantidade de ${o.produto} em ${o.preco_por === "kg" ? "kg" : "unidades"}`);
+  return input;
+}
+
+function nomeProdutoIndividualizado(oferta) {
+  const produto = String(oferta.produto || "").trim();
+  const marca = String(oferta.marca || "").trim();
+  return produto + (marca && !simples(produto).includes(simples(marca)) ? ` ${marca}` : "");
+}
+
+function cartaoOferta(o, adicionar) {
+  const caixa = linha("div", "", "oferta");
+  const medida = porMedida(o);
+  const tamanho = o.quantidade && o.unidade ? ` ${o.quantidade} ${o.unidade}` : "";
+  const fonte = linha("a", "Ver encarte →");
+  fonte.href = o.publicacoes?.url_imagem || "#";
+  fonte.target = "_blank";
+  fonte.rel = "noopener";
+  if (fonte.href === "#") fonte.removeAttribute("href");
+  const nome = linha("div", nomeProdutoIndividualizado(o) + tamanho, "produto");
+  const precos = linha("div", "", "precos");
+  precos.append(linha("div", reais(o.preco) + (o.preco_por === "kg" ? " /kg" : ""), "preco"));
+  if (medida && o.preco_por !== "kg")
+    precos.append(linha("div", `${reais(medida.valor)} por ${medida.medida}`, "por-medida"));
+  const rodape = linha("div", "", "rodape");
+  const mercadoNome = o.publicacoes?.mercados?.nome || "Mercado";
+  const mercadoInfo = linha("div", "", "mercado");
+  mercadoInfo.append(
+    linha("strong", mercadoNome),
+    document.createTextNode(`Válido de ${dataBr(o.validade_inicio)} até ${dataBr(o.validade_fim)}`)
+  );
+  rodape.append(mercadoInfo, fonte);
+  caixa.append(nome, precos, rodape);
+  if (adicionar) {
+    const controles = linha("div", "", "controle-adicao");
+    const rotulo = document.createElement("label");
+    rotulo.append(document.createTextNode(o.preco_por === "kg" ? "Qtd. (kg)" : "Qtd. (un.)"));
+    rotulo.append(entradaQuantidade(o));
+    const botao = linha("button", "Adicionar ao carrinho", "botao-adicionar");
+    botao.type = "button";
+    botao.dataset.addId = String(o.id);
+    botao.dataset.addMarket = mercadoNome;
+    controles.append(rotulo, botao);
+    caixa.append(controles);
+  }
+  return caixa;
+}
+
+function preencherMercadosOrcamento() {
+  const selecionado = $("mercado-orcamento").value;
+  const mercados = new Set([
+    ...ofertas.map((o) => o.publicacoes?.mercados?.nome).filter(Boolean),
+    ...Object.keys(carrinhos),
+  ]);
+  const ordenados = [...mercados].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  $("mercado-orcamento").replaceChildren(
+    new Option("Escolha um mercado", ""),
+    ...ordenados.map((nome) => new Option(nome, nome))
+  );
+  $("mercado-orcamento").value = mercados.has(selecionado) ? selecionado : "";
+}
+
+function atualizarContagemCarrinho() {
+  const total = Object.values(carrinhos).reduce((soma, itens) => soma + itens.length, 0);
+  $("contagem-carrinho").textContent = String(total);
+}
+
+function mostrar() {
+  const termos = simples($("busca").value).split(/\s+/).filter(Boolean);
+  atualizarContagemCarrinho();
+  $("limpar").classList.toggle("visible", Boolean($("busca").value));
+  $("lista").hidden = modo !== "ofertas";
+  $("comparacoes").hidden = modo !== "comparar";
+  $("panorama").hidden = modo !== "panorama";
+  $("nota-comparacao").hidden = modo !== "comparar";
+  $("orcamento").hidden = modo !== "orcamento";
+  $("filtro-mercado").hidden = modo !== "ofertas";
+  $("aba-ofertas").classList.toggle("ativa", modo === "ofertas");
+  $("aba-comparar").classList.toggle("ativa", modo === "comparar");
+  $("aba-orcamento").classList.toggle("ativa", modo === "orcamento");
+  $("aba-panorama").classList.toggle("ativa", modo === "panorama");
+  $("aba-ofertas").setAttribute("aria-pressed", String(modo === "ofertas"));
+  $("aba-comparar").setAttribute("aria-pressed", String(modo === "comparar"));
+  $("aba-orcamento").setAttribute("aria-pressed", String(modo === "orcamento"));
+  $("aba-panorama").setAttribute("aria-pressed", String(modo === "panorama"));
+
+  if (modo === "comparar") {
+    mostrarComparacoes(termos);
+    return;
+  }
+  if (modo === "orcamento") {
+    mostrarOrcamento();
+    return;
+  }
+  if (modo === "panorama") {
+    mostrarPanorama(termos);
+    return;
+  }
+
+  const mercado = $("mercado").value;
+  const achadas = ordenarOfertas(ofertas
+    .filter((o) => termos.every((t) => simples(o.produto + " " + (o.marca || "")).includes(t)))
+    .filter((o) => !mercado || o.publicacoes?.mercados?.nome === mercado));
+  $("aviso").textContent = achadas.length ? `${achadas.length} ofertas encontradas` : "Nenhuma oferta encontrada.";
+  $("lista").replaceChildren(...(achadas.length
+    ? achadas.map((o) => cartaoOferta(o, true))
+    : [linha("div", termos.length || mercado
+      ? "Tente outro produto ou escolha outro mercado."
+      : "Não há ofertas disponíveis no período selecionado.", "vazio")]));
+}
+
+function mostrarOrcamento() {
+  preencherMercadosOrcamento();
+  const mercado = $("mercado-orcamento").value;
+  const itens = mercado ? carrinhos[mercado] || [] : [];
+  $("aviso").textContent = mercado
+    ? `${itens.length} ${itens.length === 1 ? "produto adicionado" : "produtos adicionados"} ao carrinho de ${mercado}`
+    : "Escolha um mercado para ver os produtos adicionados ao carrinho.";
+  mostrarCarrinho(mercado);
+}
+
+function mostrarCarrinho(mercado) {
+  const itens = mercado ? carrinhos[mercado] || [] : [];
+  $("itens-contagem").textContent = `${itens.length} ${itens.length === 1 ? "item" : "itens"}`;
+  $("total-orcamento").textContent = reais(itens.reduce(
+    (total, item) => total + Number(item.oferta.preco) * item.quantidade, 0
+  ));
+  $("aviso-carrinho").textContent = erroPersistencia;
+  const botaoLimparCarrinho = $("limpar-carrinho");
+  botaoLimparCarrinho.hidden = !Object.values(carrinhos).some((itensDoMercado) => itensDoMercado.length);
+  botaoLimparCarrinho.disabled = !itens.length;
+  botaoLimparCarrinho.title = itens.length
+    ? `Limpar o carrinho de ${mercado}`
+    : "Este mercado não tem itens para limpar.";
+  if (!itens.length) {
+    $("itens-carrinho").replaceChildren(linha("p",
+      mercado ? "Adicione ofertas para começar seu carrinho." : "Escolha um mercado para começar.",
+      "carrinho-vazio"));
+    atualizarContagemCarrinho();
+    return;
+  }
+  const gruposComparaveis = obterGruposComparaveis([]);
+  $("itens-carrinho").replaceChildren(...itens.map((item) => {
+    const oferta = item.oferta;
+    const unidade = oferta.preco_por === "kg" ? "kg" : "un.";
+    const linhaItem = linha("div", "", "item-carrinho");
+    const info = linha("div", "", "");
+    info.append(
+      linha("strong", oferta.produto),
+      linha("small", `${reais(oferta.preco)} / ${unidade}`)
+    );
+    const controles = linha("div", "", "controles-qtd");
+    const diminuir = linha("button", "−");
+    diminuir.type = "button";
+    diminuir.setAttribute("aria-label", `Diminuir ${oferta.produto}`);
+    diminuir.dataset.cartAction = "diminuir";
+    diminuir.dataset.cartId = item.id;
+    const quantidade = linha("span", `${item.quantidade.toLocaleString("pt-BR")} ${unidade}`);
+    const aumentar = linha("button", "+");
+    aumentar.type = "button";
+    aumentar.setAttribute("aria-label", `Aumentar ${oferta.produto}`);
+    aumentar.dataset.cartAction = "aumentar";
+    aumentar.dataset.cartId = item.id;
+    const remover = linha("button", "×", "remover-item");
+    remover.type = "button";
+    remover.setAttribute("aria-label", `Remover ${oferta.produto}`);
+    remover.dataset.cartAction = "remover";
+    remover.dataset.cartId = item.id;
+    controles.append(diminuir, quantidade, aumentar, remover);
+    info.append(controles);
+    const subtotal = linha("div", reais(Number(oferta.preco) * item.quantidade), "item-subtotal");
+    linhaItem.append(info, subtotal, criarComparacaoCarrinho(oferta, mercado, gruposComparaveis));
+    return linhaItem;
+  }));
+  atualizarContagemCarrinho();
+}
+
+function adicionarAoCarrinho(id, mercadoSelecionado, quantidade = 1) {
+  const mercado = mercadoSelecionado || $("mercado-orcamento").value;
+  const oferta = ofertas.find((o) => String(o.id) === id);
+  if (!mercado || !oferta || !Number.isFinite(quantidade) || quantidade <= 0) return;
+  const itens = carrinhos[mercado] || (carrinhos[mercado] = []);
+  const atual = itens.find((item) => item.id === id);
+  if (atual) atual.quantidade = Math.round((atual.quantidade + quantidade) * 100) / 100;
+  else itens.push({
+    id,
+    oferta: {
+      id: oferta.id,
+      produto: oferta.produto,
+      marca: oferta.marca,
+      quantidade: oferta.quantidade,
+      unidade: oferta.unidade,
+      preco: oferta.preco,
+      preco_por: oferta.preco_por,
+    },
+    quantidade,
+  });
+  salvarCarrinhos();
+  preencherMercadosOrcamento();
+  $("mercado-orcamento").value = mercado;
+  mostrar();
+  $("aviso").textContent = `Adicionado ao carrinho de ${mercado}.`;
+}
+
+function adicionarPeloBotao(event) {
+  const botao = event.target.closest("button[data-add-id]");
+  if (!botao) return;
+  const quantidade = botao.parentElement.querySelector("input[data-add-quantity]");
+  if (!quantidade || !quantidade.checkValidity()) {
+    quantidade?.reportValidity();
+    return;
+  }
+  adicionarAoCarrinho(
+    botao.dataset.addId,
+    botao.dataset.addMarket,
+    Number(quantidade.value)
+  );
+}
+
+function alterarItemCarrinho(id, acao) {
+  const mercado = $("mercado-orcamento").value;
+  const itens = carrinhos[mercado] || [];
+  const indice = itens.findIndex((item) => item.id === id);
+  if (indice < 0) return;
+  const item = itens[indice];
+  if (acao === "remover") itens.splice(indice, 1);
+  else {
+    const passo = item.oferta.preco_por === "kg" ? 0.1 : 1;
+    const delta = acao === "aumentar" ? passo : -passo;
+    item.quantidade = Math.round((item.quantidade + delta) * 100) / 100;
+    if (item.quantidade <= 0) itens.splice(indice, 1);
+  }
+  if (!itens.length) delete carrinhos[mercado];
+  salvarCarrinhos();
+  mostrar();
+}
+
+function nomeProdutoSemMarca(oferta) {
+  const original = String(oferta.produto || "").trim();
+  const marca = String(oferta.marca || "").trim();
+  if (!marca) return original;
+  const marcaEscapada = marca.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const nome = original
+    .replace(new RegExp(`(^|[^\\p{L}\\p{N}])${marcaEscapada}(?=$|[^\\p{L}\\p{N}])`, "giu"), "$1 ")
+    .replace(/\s+/g, " ")
+    .replace(/^[ ,.;:–—-]+/, "")
+    .replace(/[ ,.;:–—-]+$/g, "")
+    .trim();
+  return nome || original;
+}
+
+function tokensProduto(o) {
+  let nome = simples(nomeProdutoSemMarca(o));
+  nome = nome.replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)\b/g, " ");
+  const original = nome;
+  const ignorar = new Set([
+    "a", "as", "com", "da", "das", "de", "do", "dos", "e", "em", "ou", "para",
+    "tipo", "tradicional", "sabor", "sabores", "refil", "congelado", "congelada",
+  ]);
+  const extrair = (texto) => [...new Set(texto.replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/)
+    .filter((token) => token && !/^\d+$/.test(token) && !ignorar.has(token)))];
+  const tokens = extrair(nome);
+  return tokens.length ? tokens : extrair(original);
+}
+
+function semelhanca(a, b) {
+  const conjuntoA = new Set(a);
+  const conjuntoB = new Set(b);
+  const comuns = [...conjuntoA].filter((token) => conjuntoB.has(token)).length;
+  const total = conjuntoA.size + conjuntoB.size - comuns;
+  return {
+    comuns,
+    valor: total ? comuns / total : 0,
+    exato: comuns === conjuntoA.size && comuns === conjuntoB.size,
+  };
+}
+
+function nomeProdutoComum(itens) {
+  const nomes = itens.map((item) => nomeProdutoSemMarca(item.oferta));
+  const palavrasPorNome = nomes.map((nome) => new Set(
+    nome.split(/\s+/).map((palavra) => simples(palavra).replace(/[^a-z0-9]/g, "")).filter(Boolean)
+  ));
+  const palavrasComuns = [...palavrasPorNome[0]].filter((palavra) =>
+    palavrasPorNome.every((palavras) => palavras.has(palavra))
+  );
+  const nomeComum = nomes[0].split(/\s+/)
+    .filter((palavra) => palavrasComuns.includes(simples(palavra).replace(/[^a-z0-9]/g, "")))
+    .join(" ");
+  return nomeComum || nomes[0];
+}
+
+function obterGruposComparaveis(termos) {
+  const grupos = [];
+  for (const oferta of ofertas) {
+    if (!termos.every((t) => simples(oferta.produto + " " + (oferta.marca || "")).includes(t))) continue;
+    const comparavel = porMedida(oferta) || { valor: oferta.preco, medida: "unidade" };
+    const tokens = tokensProduto(oferta);
+    if (!tokens.length) continue;
+    let grupo, maiorCorrespondencia = 0;
+    for (const candidato of grupos) {
+      if (candidato.medida !== comparavel.medida) continue;
+      const match = semelhanca(tokens, candidato.tokens);
+      if (match.exato || (match.comuns >= 2 && match.valor >= 0.6)) {
+        if (!grupo || match.valor > maiorCorrespondencia) {
+          grupo = candidato;
+          maiorCorrespondencia = match.valor;
+        }
+      }
+    }
+    if (!grupo) {
+      grupo = { produto: nomeProdutoSemMarca(oferta), tokens, medida: comparavel.medida, mercados: new Map() };
+      grupos.push(grupo);
+    }
+    const mercadoNome = oferta.publicacoes?.mercados?.nome || "Mercado";
+    const atual = grupo.mercados.get(mercadoNome);
+    if (!atual || comparavel.valor < atual.valor) {
+      grupo.mercados.set(mercadoNome, {
+        oferta,
+        valor: comparavel.valor,
+        mercado: mercadoNome,
+      });
+    }
+  }
+
+  const comparaveis = [...grupos.values()]
+    .filter((grupo) => grupo.mercados.size >= 2)
+    .map((grupo) => {
+      const itens = [...grupo.mercados.values()].sort((a, b) => a.valor - b.valor);
+      return { ...grupo, produto: nomeProdutoComum(itens), itens };
+    })
+    .sort((a, b) => a.produto.localeCompare(b.produto, "pt-BR"));
+  return comparaveis;
+}
+
+function criarComparacaoCarrinho(oferta, mercado, grupos) {
+  const comparacao = linha("div", "", "comparacao-carrinho");
+  const comparavel = porMedida(oferta) || { medida: "unidade" };
+  const tokens = tokensProduto(oferta);
+  let melhorGrupo = null;
+  let maiorCorrespondencia = 0;
+  for (const grupo of grupos) {
+    if (grupo.medida !== comparavel.medida) continue;
+    const match = semelhanca(tokens, grupo.tokens);
+    if (match.exato || (match.comuns >= 2 && match.valor >= 0.6)) {
+      if (!melhorGrupo || match.valor > maiorCorrespondencia) {
+        melhorGrupo = grupo;
+        maiorCorrespondencia = match.valor;
+      }
+    }
+  }
+  if (!melhorGrupo) {
+    comparacao.append(linha("strong", "Sem comparação de menor preço"));
+    comparacao.append(linha("small", "Este produto não tem ofertas semelhantes em pelo menos dois mercados."));
+    return comparacao;
+  }
+
+  const menor = melhorGrupo.itens[0];
+  const menores = melhorGrupo.itens.filter((item) => item.valor === menor.valor);
+  comparacao.append(
+    linha("strong", `Menor preço do grupo: ${menores.map((item) => item.mercado).join(" e ")} · ${reais(menor.valor)} / ${melhorGrupo.medida}`)
+  );
+  const nesteMercado = melhorGrupo.itens.find((item) => item.mercado === mercado);
+  if (!nesteMercado) {
+    comparacao.append(linha("small", `Não há oferta comparável de ${melhorGrupo.produto} em ${mercado} neste período.`));
+    return comparacao;
+  }
+  comparacao.append(linha("small",
+    `No ${mercado}: ${reais(nesteMercado.valor)} / ${melhorGrupo.medida}`
+  ));
+  const diferenca = nesteMercado.valor - menor.valor;
+  comparacao.append(linha("small", diferenca > 0
+    ? `${reais(diferenca)} / ${melhorGrupo.medida} acima do menor preço`
+    : "Este mercado tem o menor preço do grupo."));
+  return comparacao;
+}
+
+function mostrarComparacoes(termos) {
+  $("periodo-comparacao").textContent =
+    `Período aplicado: ${dataBr($("data-inicio").value)} a ${dataBr($("data-fim").value)}.`;
+  const comparaveis = obterGruposComparaveis(termos);
+  $("aviso").textContent = comparaveis.length
+    ? `${comparaveis.length} produtos com comparação entre mercados`
+    : "Não encontramos produtos comparáveis neste período.";
+  if (!comparaveis.length) {
+    $("comparacoes").replaceChildren(linha("div",
+      "Os produtos precisam aparecer em pelo menos dois mercados para serem comparados. Tente outro período ou busca.",
+      "vazio"));
+    return;
+  }
+
+  $("comparacoes").replaceChildren(...comparaveis.map((grupo) => {
+    const cartao = linha("section", "", "comparacao");
+    const cabecalho = linha("div", "", "comparacao-topo");
+    const titulo = document.createElement("div");
+    titulo.append(
+      linha("h2", grupo.produto),
+      linha("div", `Comparação por ${grupo.medida}`, "comparacao-medida")
+    );
+    const itensExibidos = grupo.itens.slice(0, 5);
+    const menor = itensExibidos[0].valor;
+    const maior = itensExibidos[itensExibidos.length - 1].valor;
+    const economia = linha("div",
+      maior > 0 ? `Até ${((maior - menor) / maior * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% mais barato` : "",
+      "economia");
+    cabecalho.append(titulo, economia);
+    const linhas = linha("div", "", "comparacao-linhas");
+    for (const item of itensExibidos) {
+      const produtoOferta = item.oferta;
+      const pacote = produtoOferta.quantidade && produtoOferta.unidade
+        ? `${produtoOferta.quantidade} ${produtoOferta.unidade}`
+        : "";
+      const marca = String(produtoOferta.marca || "").trim();
+      const linhaComparacao = linha("div", "", `comparacao-linha${item.valor === menor ? " melhor" : ""}`);
+      const mercadoInfo = linha("div", "", "comparacao-mercado");
+      mercadoInfo.append(
+        linha("strong", item.mercado),
+        linha("small", grupo.produto + (marca ? ` · ${marca}` : "")),
+        linha("small", pacote || "Embalagem não informada")
+      );
+      const controles = linha("div", "", "controle-comparacao");
+      const rotuloQuantidade = document.createElement("label");
+      rotuloQuantidade.append(document.createTextNode("Qtd."));
+      rotuloQuantidade.append(entradaQuantidade(produtoOferta));
+      const adicionar = linha("button", "Adicionar", "botao-comparacao");
+      adicionar.type = "button";
+      adicionar.dataset.addId = String(produtoOferta.id);
+      adicionar.dataset.addMarket = item.mercado;
+      adicionar.setAttribute("aria-label", `Adicionar ${produtoOferta.produto} do ${item.mercado} ao carrinho`);
+      controles.append(rotuloQuantidade, adicionar);
+      linhaComparacao.append(
+        mercadoInfo,
+        linha("div", reais(produtoOferta.preco) + (produtoOferta.preco_por === "kg" ? " /kg" : ""), "comparacao-valor"),
+        linha("div", `${reais(item.valor)} / ${grupo.medida}`, "comparacao-unitario"),
+        controles
+      );
+      linhas.append(linhaComparacao);
+    }
+    cartao.append(cabecalho, linhas);
+    return cartao;
+  }));
+}
+
+function itemRankingPanorama(posicao, mercado, valor, largura, detalhe = "") {
+  const item = linha("div", "", "ranking-item");
+  const etiqueta = linha("div", "", "ranking-etiqueta");
+  etiqueta.append(linha("span", `${posicao}. ${mercado}`), linha("strong", valor));
+  const trilho = linha("div", "", "ranking-trilho");
+  trilho.setAttribute("aria-label", `${mercado}: ${valor}`);
+  const barra = linha("div", "", "ranking-barra");
+  barra.style.width = `${Math.max(0, Math.min(100, largura))}%`;
+  trilho.append(barra);
+  item.append(etiqueta);
+  if (detalhe) item.append(linha("small", detalhe));
+  item.append(trilho);
+  return item;
+}
+
+function mostrarPanorama(termos) {
+  for (const botao of document.querySelectorAll("#panorama [data-panorama-toggle]")) {
+    botao.setAttribute("aria-expanded", "false");
+    botao.setAttribute("aria-label", `Mostrar detalhes de ${botao.dataset.indicador}`);
+    $(botao.getAttribute("aria-controls")).hidden = true;
+  }
+  const inicio = $("data-inicio").value;
+  const fim = $("data-fim").value;
+  $("periodo-panorama").textContent =
+    inicio && fim ? `${dataBr(inicio)} a ${dataBr(fim)}` : "período inválido";
+  const ofertasFiltradas = ofertas.filter((oferta) =>
+    termos.every((termo) => simples(oferta.produto + " " + (oferta.marca || "")).includes(termo))
+  );
+  const contagemMercados = new Map();
+  for (const oferta of ofertasFiltradas) {
+    const mercado = oferta.publicacoes?.mercados?.nome;
+    if (mercado) contagemMercados.set(mercado, (contagemMercados.get(mercado) || 0) + 1);
+  }
+  const ranking = [...contagemMercados].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+  const liderOfertas = ranking[0];
+  $("panorama-total-ofertas").textContent = String(ofertasFiltradas.length);
+  $("panorama-total-ofertas-detalhe").textContent =
+    `${ranking.length} ${ranking.length === 1 ? "mercado com ofertas" : "mercados com ofertas"}`;
+  $("panorama-mais-ofertas").textContent = liderOfertas ? String(liderOfertas[1]) : "—";
+  $("panorama-mercado-ofertas").textContent = liderOfertas
+    ? `${liderOfertas[0]} · ${liderOfertas[1] === 1 ? "oferta" : "ofertas"}`
+    : "Nenhuma oferta encontrada no período";
+  const detalheMaisOfertas = $("detalhes-panorama-mais-ofertas");
+  const maiorContagem = liderOfertas ? liderOfertas[1] : 0;
+  detalheMaisOfertas.replaceChildren(...(ranking.length
+    ? [
+      linha("strong", "Top 5 por quantidade de ofertas", "panorama-detalhe-titulo"),
+      ...ranking.slice(0, 5).map(([mercado, quantidade], indice) =>
+        itemRankingPanorama(indice + 1, mercado, String(quantidade), quantidade / maiorContagem * 100)
+      ),
+    ]
+    : [linha("p", "Nenhuma oferta encontrada no período.")]));
+
+  const grupos = obterGruposComparaveis(termos);
+  const mercadosComparados = new Set();
+  const vitorias = new Map();
+  const economiaMercados = new Map();
+  const diferencasPercentuais = [];
+  let maiorDiferenca = null;
+  for (const grupo of grupos) {
+    for (const item of grupo.itens) mercadosComparados.add(item.mercado);
+    const menor = grupo.itens[0].valor;
+    const vencedores = grupo.itens.filter((item) => item.valor === menor);
+    for (const item of vencedores) {
+      vitorias.set(item.mercado, (vitorias.get(item.mercado) || 0) + 1 / vencedores.length);
+    }
+    const ultimo = grupo.itens[grupo.itens.length - 1];
+    const diferenca = ultimo.valor - menor;
+    diferencasPercentuais.push(ultimo.valor > 0 ? diferenca / ultimo.valor * 100 : 0);
+    for (const item of grupo.itens) {
+      const economia = economiaMercados.get(item.mercado) || { somaPercentual: 0, grupos: 0 };
+      economia.somaPercentual += ultimo.valor > 0 ? (ultimo.valor - item.valor) / ultimo.valor * 100 : 0;
+      economia.grupos += 1;
+      economiaMercados.set(item.mercado, economia);
+    }
+    if (!maiorDiferenca || diferenca > maiorDiferenca.valor) {
+      const mercadosMaisBaratos = grupo.itens
+        .filter((item) => item.valor === menor)
+        .map((item) => item.mercado);
+      maiorDiferenca = {
+        valor: diferenca,
+        medida: grupo.medida,
+        produto: grupo.produto,
+        mercadosMaisBaratos,
+        mercadosMaisCaros: grupo.itens.filter((item) => item.valor === ultimo.valor).map((item) => item.mercado),
+        menorValor: menor,
+        maiorValor: ultimo.valor,
+      };
+    }
+  }
+  diferencasPercentuais.sort((a, b) => a - b);
+  const centroDiferencas = Math.floor(diferencasPercentuais.length / 2);
+  const diferencaTipica = diferencasPercentuais.length
+    ? diferencasPercentuais.length % 2
+      ? diferencasPercentuais[centroDiferencas]
+      : (diferencasPercentuais[centroDiferencas - 1] + diferencasPercentuais[centroDiferencas]) / 2
+    : null;
+  $("panorama-diferenca-tipica").textContent = diferencaTipica === null
+    ? "—"
+    : `${diferencaTipica.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+  $("panorama-diferenca-detalhe").textContent = grupos.length
+    ? `Mediana da diferença entre o menor e o maior preço em ${grupos.length} ${grupos.length === 1 ? "produto comparável" : "produtos comparáveis"}`
+    : "Sem produtos semelhantes em pelo menos dois mercados";
+
+  const ofertasVigentes = ofertasFiltradas.filter((oferta) =>
+    oferta.validade_fim >= hoje && (!oferta.validade_inicio || oferta.validade_inicio <= hoje)
+  );
+  const proximaData = ofertasVigentes
+    .map((oferta) => oferta.validade_fim)
+    .filter(Boolean)
+    .sort()[0];
+  const ofertasComProximaValidade = proximaData
+    ? ofertasVigentes.filter((oferta) => oferta.validade_fim === proximaData)
+    : [];
+  $("panorama-proximo-vencimento").textContent = proximaData ? dataBr(proximaData) : "—";
+  $("panorama-vencimento-detalhe").textContent = proximaData
+    ? `${ofertasComProximaValidade.length} ${ofertasComProximaValidade.length === 1 ? "oferta vence" : "ofertas vencem"} nesta data`
+    : "Sem ofertas vigentes hoje no período selecionado";
+  const detalheVencimento = $("detalhes-panorama-vencimento");
+  detalheVencimento.replaceChildren(...(ofertasComProximaValidade.length
+    ? ofertasComProximaValidade
+      .slice()
+      .sort((a, b) => a.produto.localeCompare(b.produto, "pt-BR"))
+      .map((oferta) => {
+        const item = linha("div", "", "panorama-detalhe-linha");
+        item.append(
+          linha("strong", oferta.produto),
+          linha("span", `${oferta.publicacoes?.mercados?.nome || "Mercado"} · ${reais(Number(oferta.preco))}${oferta.preco_por === "kg" ? " /kg" : ""}`),
+          linha("small", `Válida até ${dataBr(oferta.validade_fim)}`)
+        );
+        return item;
+      })
+    : [linha("p", "Sem ofertas vigentes hoje no período selecionado.")]));
+
+  const rankingMenorPreco = [...vitorias].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+  const liderMenorPreco = rankingMenorPreco[0];
+  const percentualVitorias = liderMenorPreco && grupos.length
+    ? liderMenorPreco[1] / grupos.length * 100
+    : 0;
+  $("panorama-menor-preco").textContent = liderMenorPreco
+    ? `${percentualVitorias.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`
+    : "—";
+  $("panorama-mercado-menor").textContent = liderMenorPreco
+    ? `${liderMenorPreco[0]} · ${grupos.length} ${grupos.length === 1 ? "produto comparado" : "produtos comparados"}`
+    : "Sem produtos semelhantes em pelo menos dois mercados";
+  const produtosMenorPreco = new Map();
+  for (const grupo of grupos) {
+    const menor = grupo.itens[0].valor;
+    for (const item of grupo.itens.filter((oferta) => oferta.valor === menor)) {
+      const produtos = produtosMenorPreco.get(item.mercado) || [];
+      produtos.push(`${grupo.produto} (${reais(item.valor)} / ${grupo.medida})`);
+      produtosMenorPreco.set(item.mercado, produtos);
+    }
+  }
+  const detalheMenorPreco = $("detalhes-panorama-menor-preco");
+  detalheMenorPreco.replaceChildren(...(rankingMenorPreco.length
+    ? [
+      linha("p", "Participação nos grupos com menor preço unitário; empates divididos igualmente.", "panorama-detalhe-nota"),
+      ...rankingMenorPreco.map(([mercado, vitoriasEquivalentes], indice) => {
+        const percentual = grupos.length ? vitoriasEquivalentes / grupos.length * 100 : 0;
+        const produtos = produtosMenorPreco.get(mercado) || [];
+        return itemRankingPanorama(
+          indice + 1,
+          mercado,
+          `${percentual.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`,
+          liderMenorPreco ? percentual / (liderMenorPreco[1] / grupos.length * 100) * 100 : 0,
+          `${vitoriasEquivalentes.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} grupos equivalentes · ${produtos.length ? produtos.join(", ") : "sem menor preço em grupos comparáveis"}`
+        );
+      }),
+    ]
+    : [linha("p", "Sem produtos semelhantes em pelo menos dois mercados.")]));
+
+  const economiaRanking = [...economiaMercados]
+    .map(([mercado, dados]) => [mercado, dados.somaPercentual / dados.grupos, dados.grupos])
+    .sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[0].localeCompare(b[0], "pt-BR"));
+  const maiorEconomiaMedia = economiaRanking[0]?.[1] || 0;
+  const ofertasRanking10 = ranking.slice(0, 10);
+  const economiasRanking10 = economiaRanking.slice(0, 10);
+  const detalheTotalOfertas = $("detalhes-panorama-total-ofertas");
+  detalheTotalOfertas.replaceChildren(...(ofertasRanking10.length
+    ? [
+      linha("strong", "Top 10 por número de ofertas", "panorama-detalhe-titulo"),
+      ...ofertasRanking10.map(([mercado, quantidade], indice) =>
+        itemRankingPanorama(indice + 1, mercado, String(quantidade), maiorContagem ? quantidade / maiorContagem * 100 : 0)
+      ),
+    ]
+    : [linha("p", "Nenhuma oferta encontrada no período.")]));
+  const detalheMercados = $("detalhes-panorama-mercados");
+  detalheMercados.replaceChildren(...(economiasRanking10.length
+    ? [
+      linha("strong", "Top 10 por economia potencial média", "panorama-detalhe-titulo"),
+      linha("p", "Percentual médio abaixo do maior preço unitário nos produtos comparáveis.", "panorama-detalhe-nota"),
+      ...economiasRanking10.map(([mercado, percentual, quantidadeGrupos], indice) =>
+        itemRankingPanorama(
+          indice + 1,
+          mercado,
+          `${percentual.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`,
+          maiorEconomiaMedia ? percentual / maiorEconomiaMedia * 100 : 0,
+          `${quantidadeGrupos} ${quantidadeGrupos === 1 ? "grupo comparável" : "grupos comparáveis"}`
+        )
+      ),
+    ]
+    : [linha("p", "Sem produtos comparáveis para calcular economia.")]));
+
+  $("panorama-economia").textContent = maiorDiferenca
+    ? `${reais(maiorDiferenca.valor)} / ${maiorDiferenca.medida}`
+    : "—";
+  $("panorama-economia-detalhe").textContent = maiorDiferenca
+    ? `Menor preço em ${maiorDiferenca.mercadosMaisBaratos.join(" e ")} para ${maiorDiferenca.produto}`
+    : "Não há produtos comparáveis neste período";
+  const detalheEconomia = $("detalhes-panorama-economia");
+  if (maiorDiferenca) {
+    const comparativo = linha("div", "", "panorama-detalhe-linha");
+    comparativo.append(
+      linha("strong", maiorDiferenca.produto),
+      linha("span", `Menor preço: ${maiorDiferenca.mercadosMaisBaratos.join(" e ")} · ${reais(maiorDiferenca.menorValor)} / ${maiorDiferenca.medida}`),
+      linha("span", `Maior preço: ${maiorDiferenca.mercadosMaisCaros.join(" e ")} · ${reais(maiorDiferenca.maiorValor)} / ${maiorDiferenca.medida}`),
+      linha("span", `Diferença: ${reais(maiorDiferenca.valor)} / ${maiorDiferenca.medida}`)
+    );
+    detalheEconomia.replaceChildren(comparativo);
+  } else {
+    detalheEconomia.replaceChildren(linha("p", "Não há produtos comparáveis neste período."));
+  }
+  const detalheDiferenca = $("detalhes-panorama-diferenca");
+  detalheDiferenca.replaceChildren(...(grupos.length
+    ? grupos.map((grupo) => {
+      const menor = grupo.itens[0];
+      const maior = grupo.itens[grupo.itens.length - 1];
+      const percentual = maior.valor > 0 ? (maior.valor - menor.valor) / maior.valor * 100 : 0;
+      const comparativo = linha("div", "", "panorama-detalhe-linha");
+      comparativo.append(
+        linha("strong", grupo.produto),
+        linha("span", `Menor: ${menor.mercado} · ${reais(menor.valor)} / ${grupo.medida}`),
+        linha("span", `Maior: ${maior.mercado} · ${reais(maior.valor)} / ${grupo.medida}`),
+        linha("span", `Diferença: ${percentual.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`)
+      );
+      return comparativo;
+    })
+    : [linha("p", "Sem produtos comparáveis neste período.")]));
+  $("panorama-mercados").textContent = String(mercadosComparados.size);
+  $("panorama-mercados-detalhe").textContent = mercadosComparados.size
+    ? "Com ofertas em grupos de produtos semelhantes"
+    : "Nenhum mercado em comparação disponível";
+
+  $("aviso").textContent = `${ofertasFiltradas.length} ofertas no período · ${grupos.length} ${grupos.length === 1 ? "grupo comparável" : "grupos comparáveis"}`;
+}
+
+async function carregar() {
+  const carregamento = ++numeroCarregamento;
+  const inicio = $("data-inicio").value;
+  const fim = $("data-fim").value;
+  if (!inicio || !fim) return;
+  if (inicio > fim) {
+    ofertas = [];
+    mostrar();
+    $("aviso").textContent = "A data inicial deve ser anterior ou igual à data final.";
+    return;
+  }
+  $("aviso").textContent = `Buscando ofertas válidas entre ${dataBr(inicio)} e ${dataBr(fim)}...`;
+  const filtro = "?select=id,produto,marca,quantidade,unidade,preco,preco_por,validade_inicio,validade_fim," +
+    "publicacoes(url_imagem,mercados(nome))&aprovada=eq.true" +
+    `&validade_inicio=lte.${fim}&validade_fim=gte.${inicio}&order=id`;
+  try {
+    const res = await fetch(API + filtro, { headers: { apikey: CHAVE } });
+    if (carregamento !== numeroCarregamento) return;
+    if (!res.ok) throw new Error(res.status);
+    ofertas = await res.json();
+    if (carregamento !== numeroCarregamento) return;
+    const mercadoSelecionado = $("mercado").value;
+    const mercados = [...new Set(ofertas.map((o) => o.publicacoes?.mercados?.nome).filter(Boolean))].sort();
+    $("mercado").replaceChildren(
+      new Option("Todos os mercados", ""),
+      ...mercados.map((nome) => new Option(nome, nome))
+    );
+    $("mercado").value = mercados.includes(mercadoSelecionado) ? mercadoSelecionado : "";
+    preencherMercadosOrcamento();
+    mostrar();
+  } catch (error) {
+    if (carregamento !== numeroCarregamento) return;
+    throw error;
+  }
+}
+
+const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Fortaleza" }).format(new Date());
+const [ano, mes] = hoje.split("-").map(Number);
+$("data-inicio").value = `${hoje.slice(0, 7)}-01`;
+$("data-fim").value = `${hoje.slice(0, 7)}-${String(new Date(ano, mes, 0).getDate()).padStart(2, "0")}`;
+$("busca").oninput = mostrar;
+$("mercado").onchange = mostrar;
+const ReconhecimentoVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!ReconhecimentoVoz) {
+  $("voz").disabled = true;
+  $("voz").title = "Busca por voz não é compatível com este navegador.";
+} else {
+  const reconhecimento = new ReconhecimentoVoz();
+  reconhecimento.lang = "pt-BR";
+  reconhecimento.continuous = false;
+  reconhecimento.interimResults = false;
+  reconhecimento.maxAlternatives = 1;
+  reconhecimento.onstart = () => {
+    $("voz").classList.add("ouvindo");
+    $("voz").setAttribute("aria-pressed", "true");
+    $("voz").setAttribute("aria-label", "Parar busca por voz");
+    $("voz").title = "Ouvindo... toque para encerrar";
+    $("aviso").textContent = "Ouvindo. Diga o nome do produto.";
+  };
+  reconhecimento.onresult = (event) => {
+    const texto = event.results[0][0].transcript.trim();
+    if (!texto) return;
+    $("busca").value = texto;
+    $("busca").focus();
+    mostrar();
+  };
+  reconhecimento.onerror = (event) => {
+    const mensagens = {
+      "not-allowed": "Permita o acesso ao microfone nas permissões do navegador.",
+      "service-not-allowed": "O navegador não permitiu iniciar o reconhecimento de voz.",
+      "audio-capture": "Nenhum microfone disponível ou acessível.",
+      "no-speech": "Não detectei fala. Toque no microfone e tente novamente.",
+      "language-not-supported": "O navegador não oferece reconhecimento em português.",
+      network: "Não foi possível conectar ao serviço de reconhecimento de voz.",
+    };
+    if (event.error !== "aborted")
+      $("aviso").textContent = mensagens[event.error] || "Não foi possível reconhecer a voz.";
+  };
+  reconhecimento.onend = () => {
+    $("voz").classList.remove("ouvindo");
+    $("voz").setAttribute("aria-pressed", "false");
+    $("voz").setAttribute("aria-label", "Buscar por voz");
+    $("voz").title = "Buscar por voz";
+  };
+  $("voz").onclick = () => {
+    if ($("voz").getAttribute("aria-pressed") === "true") {
+      reconhecimento.stop();
+      return;
+    }
+    try {
+      reconhecimento.start();
+    } catch {
+      $("aviso").textContent = "Não foi possível iniciar o microfone. Tente novamente.";
+    }
+  };
+}
+const botaoInstalar = $("instalar-app");
+const android = /Android/i.test(navigator.userAgent);
+let instalacaoConfirmada = false;
+const aplicativoInstalado = () =>
+  instalacaoConfirmada ||
+  window.matchMedia("(display-mode: standalone)").matches ||
+  navigator.standalone === true;
+let instalacaoPendente = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  if (!android || aplicativoInstalado()) return;
+  event.preventDefault();
+  instalacaoPendente = event;
+  botaoInstalar.hidden = false;
+});
+botaoInstalar.onclick = async () => {
+  if (!instalacaoPendente) return;
+  const evento = instalacaoPendente;
+  instalacaoPendente = null;
+  try {
+    await evento.prompt();
+    const escolha = await evento.userChoice;
+    if (escolha.outcome === "accepted") instalacaoConfirmada = true;
+    botaoInstalar.hidden = true;
+  } catch (error) {
+    botaoInstalar.hidden = true;
+    console.error("Não foi possível abrir a instalação do aplicativo.", error);
+  }
+};
+const ocultarInstalacaoSeAtivo = () => {
+  if (!aplicativoInstalado()) return;
+  instalacaoPendente = null;
+  botaoInstalar.hidden = true;
+};
+window.addEventListener("appinstalled", () => {
+  instalacaoConfirmada = true;
+  instalacaoPendente = null;
+  botaoInstalar.hidden = true;
+});
+const modoStandalone = window.matchMedia("(display-mode: standalone)");
+if (modoStandalone.addEventListener) modoStandalone.addEventListener("change", ocultarInstalacaoSeAtivo);
+else modoStandalone.addListener(ocultarInstalacaoSeAtivo);
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+    .catch((error) => console.error("Não foi possível registrar o aplicativo para instalação.", error));
+}
+const cabecalhoFixo = document.querySelector("header");
+const atualizarAlturaCabecalho = () => {
+  document.documentElement.style.setProperty(
+    "--altura-cabecalho-fixo",
+    `${cabecalhoFixo.getBoundingClientRect().height}px`
+  );
+};
+const observadorCabecalho = "ResizeObserver" in window
+  ? new ResizeObserver(atualizarAlturaCabecalho)
+  : null;
+if (observadorCabecalho) observadorCabecalho.observe(cabecalhoFixo);
+window.addEventListener("resize", atualizarAlturaCabecalho);
+atualizarAlturaCabecalho();
+const falhaCarregamento = (e) => {
+  ofertas = [];
+  $("mercado").replaceChildren(new Option("Todos os mercados", ""));
+  mostrar();
+$("aviso").textContent = "Não foi possível carregar (" + e.message + ").";
+};
+$("data-inicio").onchange = () => carregar().catch(falhaCarregamento);
+$("data-fim").onchange = () => carregar().catch(falhaCarregamento);
+$("mercado-orcamento").onchange = mostrar;
+$("lista").onclick = adicionarPeloBotao;
+$("comparacoes").onclick = adicionarPeloBotao;
+$("itens-carrinho").onclick = (event) => {
+  const botao = event.target.closest("button[data-cart-action]");
+  if (botao) alterarItemCarrinho(botao.dataset.cartId, botao.dataset.cartAction);
+};
+$("limpar-carrinho").onclick = () => {
+  const mercado = $("mercado-orcamento").value;
+  if (!mercado || !carrinhos[mercado] || !confirm(`Limpar o carrinho de ${mercado}?`)) return;
+  delete carrinhos[mercado];
+  salvarCarrinhos();
+  mostrar();
+};
+$("aba-ofertas").onclick = () => { modo = "ofertas"; mostrar(); };
+$("aba-comparar").onclick = () => { modo = "comparar"; mostrar(); };
+$("aba-orcamento").onclick = () => { modo = "orcamento"; mostrar(); };
+$("aba-panorama").onclick = () => { modo = "panorama"; mostrar(); };
+$("panorama").onclick = (event) => {
+  const botao = event.target.closest("button[data-panorama-toggle]");
+  if (!botao) return;
+  const expandido = botao.getAttribute("aria-expanded") !== "true";
+  botao.setAttribute("aria-expanded", String(expandido));
+  botao.setAttribute("aria-label", `${expandido ? "Ocultar" : "Mostrar"} detalhes de ${botao.dataset.indicador}`);
+  $(botao.getAttribute("aria-controls")).hidden = !expandido;
+};
+$("limpar").onclick = () => {
+  $("busca").value = "";
+  $("busca").focus();
+  mostrar();
+};
+carregar().catch(falhaCarregamento);
+</script>
+</body>
+</html>
