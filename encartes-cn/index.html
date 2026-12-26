@@ -246,48 +246,64 @@
   .fonte:hover { text-decoration: underline; }
   #comparacoes { display: grid; gap: 14px; }
   .comparacao {
-    padding: 18px;
+    padding: 20px;
     border: 1px solid #e2e6e3;
     border-radius: 16px;
     background: #fff;
     box-shadow: 0 3px 12px rgba(27, 59, 41, .04);
   }
-  .comparacao-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .comparacao-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .comparacao h2 { margin: 0; font-size: 18px; }
   .comparacao-medida { margin-top: 4px; color: var(--cinza-500); font-size: 13px; }
-  .economia { flex: none; color: var(--verde); font-size: 13px; font-weight: 750; }
+  .economia {
+    flex: none;
+    max-width: 48%;
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.3;
+    text-align: center;
+  }
   .comparacao-linhas { display: grid; gap: 8px; }
   .comparacao-linha {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(100px, auto) minmax(100px, auto) auto;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .7fr) minmax(255px, auto);
+    gap: 18px;
     align-items: center;
-    padding: 10px 12px;
+    padding: 14px 16px;
     border: 1px solid var(--cinza-100);
     border-radius: 11px;
   }
   .comparacao-linha.melhor { border-color: #b9dfc8; background: var(--verde-claro); }
-  .comparacao-mercado strong { display: block; }
-  .comparacao-mercado small { display: block; color: var(--cinza-500); }
-  .comparacao-valor { text-align: right; font-weight: 750; }
-  .comparacao-unitario { color: var(--cinza-500); text-align: right; font-size: 13px; }
-  .controle-comparacao { display: flex; align-items: center; gap: 6px; }
-  .controle-comparacao label { display: flex; align-items: center; gap: 4px; color: var(--cinza-500); font-size: 11px; }
-  .controle-comparacao input { width: 64px; min-height: 34px; padding: 5px; }
+  .comparacao-mercado { min-width: 0; }
+  .comparacao-mercado strong { display: block; font-size: 14px; line-height: 1.35; }
+  .comparacao-mercado small { display: block; margin-top: 3px; color: var(--cinza-500); font-size: 12px; line-height: 1.35; }
+  .comparacao-precos { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+  .comparacao-etiqueta { color: var(--cinza-500); font-size: 11px; }
+  .comparacao-valor { font-size: 18px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .comparacao-unitario { color: var(--cinza-500); font-size: 12px; white-space: nowrap; }
+  .controle-comparacao { display: flex; align-items: end; justify-content: flex-end; gap: 10px; min-width: 0; }
+  .quantidade-comparacao { display: grid; gap: 4px; }
+  .quantidade-titulo { color: var(--cinza-500); font-size: 11px; }
   .botao-comparacao {
-    min-height: 34px;
-    border: 1px solid #cbd9d1;
-    border-radius: 8px;
-    padding: 6px 9px;
-    background: #fff;
-    color: var(--verde-escuro);
+    min-width: 104px;
+    min-height: 38px;
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 13px;
+    background: var(--verde);
+    color: #fff;
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 750;
     white-space: nowrap;
     cursor: pointer;
   }
-  .botao-comparacao:hover { background: var(--verde-claro); }
+  .botao-comparacao:hover { background: var(--verde-escuro); }
+  .botao-comparacao:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
   .vazio {
     grid-column: 1 / -1;
     padding: 48px 20px;
@@ -305,6 +321,25 @@
   .controle-adicao { display: flex; align-items: end; gap: 8px; margin-top: 12px; }
   .controle-adicao label { display: grid; gap: 4px; color: var(--cinza-500); font-size: 11px; font-weight: 700; }
   .controle-adicao input { width: 78px; min-height: 40px; padding: 7px; }
+  .seletor-quantidade { display: flex; align-items: center; gap: 4px; }
+  .seletor-quantidade button {
+    min-width: 34px;
+    min-height: 40px;
+    border: 1px solid #dce2dd;
+    border-radius: 9px;
+    padding: 4px 8px;
+    background: #fff;
+    color: var(--verde-escuro);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .seletor-quantidade button:hover { background: var(--verde-claro); }
+  .seletor-quantidade button:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+  .controle-adicao .seletor-quantidade input { width: 58px; padding: 7px 3px; text-align: center; }
+  .controle-comparacao .seletor-quantidade button { min-width: 30px; min-height: 34px; padding: 3px 6px; font-size: 16px; }
+  .controle-comparacao .seletor-quantidade input { width: 48px; min-height: 34px; padding: 5px 2px; text-align: center; }
   .botao-adicionar { flex: 1; min-height: 40px; border: 0; border-radius: 10px; padding: 9px 12px; background: var(--verde); color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
   .carrinho {
     position: static;
@@ -351,6 +386,15 @@
     .periodo-filtro { grid-column: 1 / -1; }
     #lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .indicadores-panorama { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .comparacao-linha { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }
+    .comparacao-mercado { grid-column: 1 / 2; }
+    .comparacao-precos { grid-column: 2 / 3; justify-items: end; text-align: right; }
+    .controle-comparacao {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      border-top: 1px solid rgba(31, 95, 61, .12);
+      padding-top: 10px;
+    }
   }
   @media (max-width: 580px) {
     .topo, main { width: min(100% - 24px, 1120px); }
@@ -364,12 +408,12 @@
     #lista { grid-template-columns: 1fr; }
     .oferta { min-height: 160px; }
     .comparacao { padding: 14px; }
-    .comparacao-linha { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
-    .comparacao-mercado { grid-column: 1 / -1; }
-    .comparacao-valor { grid-column: 1 / 2; text-align: left; }
-    .comparacao-unitario { grid-column: 2 / 3; text-align: left; }
-    .controle-comparacao { grid-column: 1 / -1; grid-row: 3; justify-self: end; }
-    .economia { font-size: 12px; }
+    .comparacao { padding: 14px; }
+    .comparacao-topo { gap: 8px; margin-bottom: 12px; }
+    .comparacao h2 { font-size: 17px; }
+    .comparacao-linha { gap: 9px 12px; padding: 12px; }
+    .controle-comparacao { gap: 8px; }
+    .botao-comparacao { min-width: 96px; }
     .indicadores-panorama { grid-template-columns: 1fr; }
     .orcamento-cabecalho { align-items: stretch; flex-direction: column; }
     .seletor-orcamento { width: 100%; }
@@ -669,6 +713,8 @@ function ordenarOfertas(lista) {
 }
 
 function entradaQuantidade(o) {
+  const controle = document.createElement("div");
+  controle.className = "seletor-quantidade";
   const input = document.createElement("input");
   input.type = "number";
   input.min = o.preco_por === "kg" ? "0.1" : "1";
@@ -677,7 +723,16 @@ function entradaQuantidade(o) {
   input.required = true;
   input.dataset.addQuantity = "true";
   input.setAttribute("aria-label", `Quantidade de ${o.produto} em ${o.preco_por === "kg" ? "kg" : "unidades"}`);
-  return input;
+  const diminuir = linha("button", "−");
+  diminuir.type = "button";
+  diminuir.dataset.quantityStep = "-1";
+  diminuir.setAttribute("aria-label", `Diminuir quantidade de ${o.produto}`);
+  const aumentar = linha("button", "+");
+  aumentar.type = "button";
+  aumentar.dataset.quantityStep = "1";
+  aumentar.setAttribute("aria-label", `Aumentar quantidade de ${o.produto}`);
+  controle.append(diminuir, input, aumentar);
+  return controle;
 }
 
 function nomeProdutoIndividualizado(oferta) {
@@ -714,7 +769,7 @@ function cartaoOferta(o, adicionar) {
     const rotulo = document.createElement("label");
     rotulo.append(document.createTextNode(o.preco_por === "kg" ? "Qtd. (kg)" : "Qtd. (un.)"));
     rotulo.append(entradaQuantidade(o));
-    const botao = linha("button", "Adicionar ao carrinho", "botao-adicionar");
+    const botao = linha("button", "Adicionar", "botao-adicionar");
     botao.type = "button";
     botao.dataset.addId = String(o.id);
     botao.dataset.addMarket = mercadoNome;
@@ -881,6 +936,17 @@ function adicionarAoCarrinho(id, mercadoSelecionado, quantidade = 1) {
 }
 
 function adicionarPeloBotao(event) {
+  const ajuste = event.target.closest("button[data-quantity-step]");
+  if (ajuste) {
+    const input = ajuste.closest(".seletor-quantidade").querySelector("input[data-add-quantity]");
+    const passo = Number(input.step);
+    const casas = (String(input.step).split(".")[1] || "").length;
+    const atual = Number(input.value);
+    const proxima = Math.max(Number(input.min), (Number.isFinite(atual) ? atual : 0) + passo * Number(ajuste.dataset.quantityStep));
+    input.value = (Math.round(proxima * 10 ** casas) / 10 ** casas).toFixed(casas);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
   const botao = event.target.closest("button[data-add-id]");
   if (!botao) return;
   const quantidade = botao.parentElement.querySelector("input[data-add-quantity]");
@@ -1092,13 +1158,18 @@ function mostrarComparacoes(termos) {
       const mercadoInfo = linha("div", "", "comparacao-mercado");
       mercadoInfo.append(
         linha("strong", item.mercado),
-        linha("small", grupo.produto + (marca ? ` · ${marca}` : "")),
-        linha("small", pacote || "Embalagem não informada")
+        linha("small", marca ? `Marca: ${marca}` : "Marca não informada"),
+        linha("small", pacote ? `Embalagem: ${pacote}` : "Embalagem não informada")
+      );
+      const precos = linha("div", "", "comparacao-precos");
+      precos.append(
+        linha("small", produtoOferta.preco_por === "kg" ? "Preço por kg" : "Preço da embalagem", "comparacao-etiqueta"),
+        linha("strong", reais(produtoOferta.preco) + (produtoOferta.preco_por === "kg" ? " /kg" : ""), "comparacao-valor"),
+        linha("small", `${reais(item.valor)} / ${grupo.medida}`, "comparacao-unitario")
       );
       const controles = linha("div", "", "controle-comparacao");
-      const rotuloQuantidade = document.createElement("label");
-      rotuloQuantidade.append(document.createTextNode("Qtd."));
-      rotuloQuantidade.append(entradaQuantidade(produtoOferta));
+      const rotuloQuantidade = linha("div", "", "quantidade-comparacao");
+      rotuloQuantidade.append(linha("span", "Qtd.", "quantidade-titulo"), entradaQuantidade(produtoOferta));
       const adicionar = linha("button", "Adicionar", "botao-comparacao");
       adicionar.type = "button";
       adicionar.dataset.addId = String(produtoOferta.id);
@@ -1107,8 +1178,7 @@ function mostrarComparacoes(termos) {
       controles.append(rotuloQuantidade, adicionar);
       linhaComparacao.append(
         mercadoInfo,
-        linha("div", reais(produtoOferta.preco) + (produtoOferta.preco_por === "kg" ? " /kg" : ""), "comparacao-valor"),
-        linha("div", `${reais(item.valor)} / ${grupo.medida}`, "comparacao-unitario"),
+        precos,
         controles
       );
       linhas.append(linhaComparacao);

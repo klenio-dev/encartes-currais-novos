@@ -75,6 +75,90 @@
   #titulo { margin: 0; font-size: 18px; }
   .datas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .datas input { width: 145px; }
+  .atalhos-painel { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 14px; }
+  .atalho-painel { min-height: 90px; text-align: left; }
+  .pagina-painel[hidden] { display: none; }
+  #fila-aprovacao[hidden] { display: none; }
+  .barra-pagina { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .barra-pagina #titulo { flex: 1; }
+  .botao-voltar { border: 1px solid #dce2dd; background: #fff; color: var(--cinza-900); }
+  .busca-edicao {
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #e2e6e3;
+    border-radius: 14px;
+    background: #fff;
+  }
+  .busca-edicao h2 { margin: 0 0 12px; font-size: 17px; }
+  .filtros-edicao {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.3fr) minmax(160px, 1fr) repeat(2, minmax(140px, .8fr)) repeat(2, minmax(120px, .7fr)) minmax(170px, 1fr) auto auto;
+    gap: 8px;
+  }
+  .resultado-contagem { margin: 10px 0 0; color: var(--cinza-500); font-size: 13px; }
+  .acoes-lote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #e2e6e3;
+    border-radius: 11px;
+    background: var(--cinza-50);
+  }
+  .selecao-pagina { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .selecao-pagina input, .selecao-oferta input { width: 18px; min-height: 18px; accent-color: var(--verde); }
+  .acoes-lote-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .botao-perigo { background: #a33c32; }
+  .botao-perigo:hover { background: #842f27; }
+  .botao-secundario { border: 1px solid #dce2dd; background: #fff; color: var(--cinza-900); }
+  .botao-secundario:hover { background: var(--cinza-100); }
+  .resultados-edicao { display: grid; gap: 10px; margin-top: 12px; }
+  .oferta-pesquisa {
+    padding: 14px;
+    border: 1px solid #e2e6e3;
+    border-radius: 12px;
+    background: var(--cinza-50);
+  }
+  .oferta-pesquisa-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .oferta-pesquisa-cabecalho h3 { margin: 0; font-size: 15px; }
+  .oferta-pesquisa-cabecalho a { color: var(--verde); font-size: 13px; font-weight: 700; }
+  .cabecalho-oferta-titulo { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .selecao-oferta { display: flex; flex: none; align-items: center; cursor: pointer; }
+  .acoes-oferta { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .acoes-oferta button { min-height: 36px; }
+  .campos-edicao {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(130px, 1fr) repeat(4, minmax(90px, .7fr));
+    gap: 8px;
+  }
+  .campo-edicao { display: grid; gap: 4px; color: var(--cinza-500); font-size: 12px; font-weight: 700; }
+  .campo-edicao input, .campo-edicao select { min-width: 0; min-height: 38px; padding: 7px 8px; }
+  .campos-periodo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(130px, 180px));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .acoes-edicao { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .paginacao-edicao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .paginacao-edicao[hidden] { display: none; }
+  .paginacao-edicao button { min-height: 36px; padding: 6px 10px; }
+  .paginacao-edicao button:disabled { cursor: not-allowed; }
   .linha {
     display: grid;
     grid-template-columns: minmax(300px, 0.9fr) minmax(420px, 1.1fr);
@@ -126,6 +210,9 @@
   @media (max-width: 900px) {
     .linha { grid-template-columns: 1fr; }
     .imagem, .ofertas { max-height: none; }
+    .filtros-edicao { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .filtros-edicao input[type="search"] { grid-column: span 2; }
+    .campos-edicao { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .oferta { grid-template-columns: 2fr 1fr 1fr; }
   }
   @media (max-width: 580px) {
@@ -138,6 +225,13 @@
     .datas { width: 100%; }
     .datas input { width: calc(50% - 4px); }
     #publicar { width: 100%; }
+    .atalhos-painel { grid-template-columns: 1fr; }
+    .barra-pagina { align-items: flex-start; flex-wrap: wrap; }
+    .filtros-edicao { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filtros-edicao input[type="search"] { grid-column: 1 / -1; }
+    .campos-edicao { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .campos-edicao .campo-edicao:first-child { grid-column: 1 / -1; }
+    .campos-periodo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .oferta { grid-template-columns: 1fr 1fr; }
   }
 </style>
@@ -160,19 +254,76 @@
 </div>
 
 <div id="painel" hidden>
-  <div class="painel-cabecalho">
-    <p id="titulo"></p>
-    <div class="datas">
-      <input id="inicio" type="date" aria-label="Data inicial">
-      <span>até</span>
-      <input id="fim" type="date" aria-label="Data final">
-      <button id="publicar">Publicar ofertas</button>
+  <section id="menu-painel" class="pagina-painel">
+    <h2>Gerenciar ofertas</h2>
+    <div class="atalhos-painel">
+      <button id="abrir-pendentes" class="atalho-painel" type="button">Aprovar ofertas pendentes</button>
+      <button id="abrir-publicadas" class="atalho-painel" type="button">Alterar ofertas publicadas</button>
     </div>
-  </div>
-  <div class="linha">
-    <div class="imagem"><a id="link" target="_blank"><img id="foto" alt="Encarte"></a></div>
-    <div class="ofertas" id="lista"></div>
-  </div>
+  </section>
+
+  <section id="pagina-pendentes" class="pagina-painel" hidden>
+    <div class="barra-pagina">
+      <button id="voltar-pendentes" class="botao-voltar" type="button">← Voltar</button>
+      <p id="titulo"></p>
+      <div id="acoes-aprovacao" class="datas">
+        <input id="inicio" type="date" aria-label="Data inicial">
+        <span>até</span>
+        <input id="fim" type="date" aria-label="Data final">
+        <button id="publicar">Publicar ofertas</button>
+      </div>
+    </div>
+    <p id="sem-pendentes" hidden>Não há ofertas pendentes para aprovação.</p>
+    <div id="fila-aprovacao" class="linha" hidden>
+      <div id="imagem-publicacao" class="imagem"><a id="link" target="_blank"><img id="foto" alt="Encarte"></a></div>
+      <div class="ofertas" id="lista"></div>
+    </div>
+  </section>
+
+  <section id="pagina-publicadas" class="pagina-painel" hidden>
+    <div class="barra-pagina">
+      <button id="voltar-publicadas" class="botao-voltar" type="button">← Voltar</button>
+      <h2>Alterar ofertas publicadas</h2>
+    </div>
+    <section class="busca-edicao" aria-labelledby="titulo-busca-edicao">
+      <h3 id="titulo-busca-edicao">Filtros</h3>
+      <div class="filtros-edicao">
+        <input id="busca-ofertas" type="search" placeholder="Digite o produto" aria-label="Filtrar pelo nome do produto">
+        <input id="busca-marca" type="search" placeholder="Digite a marca" aria-label="Filtrar pela marca">
+        <select id="mercado-filtro" aria-label="Filtrar por mercado">
+          <option value="">Todos os mercados</option>
+        </select>
+        <input id="validade-de-filtro" type="date" aria-label="Válida a partir de">
+        <input id="validade-ate-filtro" type="date" aria-label="Válida até">
+        <input id="preco-minimo-filtro" type="number" min="0" step="0.01" placeholder="Preço mínimo" aria-label="Preço mínimo">
+        <input id="preco-maximo-filtro" type="number" min="0" step="0.01" placeholder="Preço máximo" aria-label="Preço máximo">
+        <select id="ordenacao-filtro" aria-label="Ordenar ofertas">
+          <option value="recentes">Mais recentes</option>
+          <option value="produto">Nome do produto</option>
+          <option value="preco">Menor preço</option>
+          <option value="validade_fim">Vencimento mais próximo</option>
+        </select>
+        <button id="pesquisar-ofertas" type="button">Pesquisar</button>
+        <button id="limpar-filtros" class="botao-voltar" type="button">Limpar</button>
+      </div>
+      <p id="resultado-contagem" class="resultado-contagem" role="status" aria-live="polite">Use os filtros para localizar ofertas publicadas.</p>
+      <div class="acoes-lote" aria-label="Ações em lote">
+        <label class="selecao-pagina"><input id="selecionar-pagina" type="checkbox" disabled> Selecionar ofertas desta página</label>
+        <div class="acoes-lote-botoes">
+          <button id="excluir-selecionadas" class="botao-perigo" type="button" disabled>Excluir selecionadas (0)</button>
+          <button id="limpar-selecao" class="botao-secundario" type="button" disabled>Limpar seleção</button>
+          <button id="excluir-periodo" class="botao-perigo" type="button">Excluir ofertas dos filtros</button>
+        </div>
+      </div>
+      <p class="resultado-contagem">A exclusão pelos filtros exige ao menos uma data de validade. Ela considera todas as ofertas correspondentes, não só as exibidas nesta página.</p>
+      <div id="resultados-edicao" class="resultados-edicao"></div>
+      <div id="paginacao-edicao" class="paginacao-edicao" hidden>
+        <button id="pagina-anterior" type="button">Anterior</button>
+        <span id="pagina-atual"></span>
+        <button id="pagina-proxima" type="button">Próxima</button>
+      </div>
+    </section>
+  </section>
 </div>
 <p id="aviso"></p>
 </main>
@@ -183,6 +334,10 @@ const URL_PROJETO = "https://ducoixgabhquvoqdayqo.supabase.co";
 const $ = (id) => document.getElementById(id);
 const aviso = (t) => ($("aviso").textContent = t);
 let db, atuais = [];
+const ofertasPorPagina = 40;
+let paginaOfertas = 0;
+let totalOfertasPesquisadas = 0;
+const ofertasSelecionadas = new Set();
 
 try { $("chave").value = localStorage.getItem("chave") || ""; } catch {}
 
@@ -195,7 +350,8 @@ $("entrar").onclick = async () => {
   if (error) return aviso("Não entrou: " + error.message);
   try { localStorage.setItem("chave", chave); } catch {}
   $("entrada").hidden = true;
-  carregar();
+  $("painel").hidden = false;
+  abrirMenu();
 };
 
 function campo(tipo, valor, dica) {
@@ -211,13 +367,55 @@ function escolha(valor, opcoes) {
   return s;
 }
 
-async function carregar() {
+function mostrarPagina(id) {
+  for (const pagina of ["menu-painel", "pagina-pendentes", "pagina-publicadas"])
+    $(pagina).hidden = pagina !== id;
+}
+
+function abrirMenu() {
+  mostrarPagina("menu-painel");
+  atualizarContadores();
+}
+
+async function atualizarContadores() {
+  const [pendentes, publicadas] = await Promise.all([
+    db.from("ofertas").select("id", { count: "exact", head: true }).eq("aprovada", false),
+    db.from("ofertas").select("id", { count: "exact", head: true }).eq("aprovada", true)
+  ]);
+  if (pendentes.error || publicadas.error)
+    return aviso((pendentes.error || publicadas.error).message);
+  $("abrir-pendentes").textContent = `Aprovar ofertas pendentes (${pendentes.count ?? 0})`;
+  $("abrir-publicadas").textContent = `Alterar ofertas publicadas (${publicadas.count ?? 0})`;
+}
+
+async function abrirPendentes() {
+  mostrarPagina("pagina-pendentes");
+  await carregarPendentes();
+}
+
+async function abrirPublicadas() {
+  mostrarPagina("pagina-publicadas");
+  if (!(await carregarMercados())) return;
+  paginaOfertas = 0;
+  await pesquisarOfertas();
+}
+
+async function carregarPendentes() {
   aviso("Carregando...");
-  $("painel").hidden = true;
   const { data: primeira, error } = await db.from("ofertas")
     .select("publicacao_id").eq("aprovada", false).order("publicacao_id").limit(1);
   if (error) return aviso(error.message);
-  if (!primeira.length) return aviso("Nada para aprovar. Se esperava ofertas, confira o e-mail e o SQL de permissões.");
+  if (!primeira.length) {
+    $("titulo").textContent = "Nenhuma oferta pendente para aprovação";
+    $("imagem-publicacao").hidden = true;
+    $("fila-aprovacao").hidden = true;
+    $("acoes-aprovacao").hidden = true;
+    $("sem-pendentes").hidden = false;
+    $("lista").replaceChildren();
+    atuais = [];
+    aviso("");
+    return;
+  }
 
   const id = primeira[0].publicacao_id;
   const [pub, ofertas] = await Promise.all([
@@ -228,12 +426,36 @@ async function carregar() {
 
   $("titulo").textContent = `${pub.data.mercados.nome}: ${ofertas.data.length} ofertas`;
   $("foto").src = $("link").href = pub.data.url_imagem;
+  $("imagem-publicacao").hidden = false;
+  $("fila-aprovacao").hidden = false;
+  $("acoes-aprovacao").hidden = false;
+  $("sem-pendentes").hidden = true;
   $("inicio").value = pub.data.validade_inicio ?? "";
   $("fim").value = pub.data.validade_fim ?? "";
   $("lista").replaceChildren();
   atuais = ofertas.data.map(criarLinha);
-  $("painel").hidden = false;
   aviso("");
+}
+
+$("abrir-pendentes").onclick = abrirPendentes;
+$("abrir-publicadas").onclick = abrirPublicadas;
+$("voltar-pendentes").onclick = abrirMenu;
+$("voltar-publicadas").onclick = abrirMenu;
+
+async function carregarMercados() {
+  const { data, error } = await db.from("mercados").select("id,nome").order("nome");
+  if (error) {
+    aviso("Não foi possível carregar os mercados: " + error.message);
+    return false;
+  }
+  const selecionado = $("mercado-filtro").value;
+  $("mercado-filtro").replaceChildren(
+    new Option("Todos os mercados", ""),
+    ...(data ?? []).map((mercado) => new Option(mercado.nome, String(mercado.id)))
+  );
+  if ((data ?? []).some((mercado) => String(mercado.id) === selecionado))
+    $("mercado-filtro").value = selecionado;
+  return true;
 }
 
 function criarLinha(o) {
@@ -256,7 +478,7 @@ function criarLinha(o) {
     if (error) return aviso(error.message);
     caixa.remove();
     atuais = atuais.filter((x) => x !== linha);
-    if (!atuais.length) carregar();
+    if (!atuais.length) carregarPendentes();
   };
   caixa.append(...Object.values(c), apagar);
   if (o.duvida) {
@@ -267,6 +489,395 @@ function criarLinha(o) {
   $("lista").append(caixa);
   return linha;
 }
+
+function campoRotulado(rotulo, controle) {
+  const label = document.createElement("label");
+  label.className = "campo-edicao";
+  label.append(document.createTextNode(rotulo), controle);
+  return label;
+}
+
+function criarOfertaPesquisada(o) {
+  const cartao = document.createElement("article");
+  cartao.className = "oferta-pesquisa";
+  cartao.dataset.offerId = String(o.id);
+  const cabecalho = document.createElement("div");
+  cabecalho.className = "oferta-pesquisa-cabecalho";
+  const tituloGrupo = document.createElement("div");
+  tituloGrupo.className = "cabecalho-oferta-titulo";
+  const rotuloSelecao = document.createElement("label");
+  rotuloSelecao.className = "selecao-oferta";
+  rotuloSelecao.title = "Selecionar oferta";
+  const selecionar = document.createElement("input");
+  selecionar.type = "checkbox";
+  selecionar.dataset.selecionarOferta = String(o.id);
+  selecionar.checked = ofertasSelecionadas.has(String(o.id));
+  selecionar.setAttribute("aria-label", `Selecionar oferta ${o.produto}`);
+  rotuloSelecao.append(selecionar);
+  const titulo = document.createElement("h3");
+  const mercado = o.publicacoes?.mercados?.nome || "Mercado";
+  titulo.textContent = `${o.aprovada ? "Publicada" : "Pendente"} · ${mercado} · Oferta ${o.id}`;
+  tituloGrupo.append(rotuloSelecao, titulo);
+  cabecalho.append(tituloGrupo);
+  if (o.publicacoes?.url_imagem) {
+    const link = document.createElement("a");
+    link.href = o.publicacoes.url_imagem;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Ver encarte";
+    cabecalho.append(link);
+  }
+
+  const campos = document.createElement("div");
+  campos.className = "campos-edicao";
+  const produto = campo("text", o.produto, "Descrição do produto");
+  produto.name = "produto";
+  produto.required = true;
+  const marca = campo("text", o.marca, "Marca");
+  marca.name = "marca";
+  const quantidade = campo("number", o.quantidade, "Quantidade");
+  quantidade.name = "quantidade";
+  quantidade.min = "0.000001";
+  quantidade.step = "any";
+  const unidade = escolha(o.unidade, ["", "g", "kg", "ml", "l"]);
+  unidade.name = "unidade";
+  const preco = campo("number", o.preco, "Preço");
+  preco.name = "preco";
+  preco.min = "0.01";
+  preco.step = "0.01";
+  preco.required = true;
+  const precoPor = escolha(o.preco_por, ["unidade", "kg"]);
+  precoPor.name = "preco_por";
+  campos.append(
+    campoRotulado("Descrição", produto),
+    campoRotulado("Marca", marca),
+    campoRotulado("Quantidade", quantidade),
+    campoRotulado("Unidade", unidade),
+    campoRotulado("Preço (R$)", preco),
+    campoRotulado("Preço por", precoPor)
+  );
+
+  const periodo = document.createElement("div");
+  periodo.className = "campos-periodo";
+  const inicio = campo("date", o.validade_inicio ?? o.publicacoes?.validade_inicio, "");
+  inicio.name = "validade_inicio";
+  const fim = campo("date", o.validade_fim ?? o.publicacoes?.validade_fim, "");
+  fim.name = "validade_fim";
+  periodo.append(campoRotulado("Válida de", inicio), campoRotulado("Válida até", fim));
+
+  const acoes = document.createElement("div");
+  acoes.className = "acoes-oferta";
+  const salvar = document.createElement("button");
+  salvar.type = "button";
+  salvar.dataset.salvarOferta = String(o.id);
+  salvar.textContent = "Salvar alterações";
+  const excluir = document.createElement("button");
+  excluir.type = "button";
+  excluir.className = "botao-perigo";
+  excluir.dataset.excluirOferta = String(o.id);
+  excluir.textContent = "Excluir oferta";
+  acoes.append(excluir, salvar);
+  cartao.append(cabecalho, campos, periodo, acoes);
+  return cartao;
+}
+
+function termoSeguro(valor) {
+  return valor.replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
+}
+
+function consultaOfertasFiltradas(selecao, opcoes = {}) {
+  let consulta = db.from("ofertas").select(
+    `${selecao}, publicacoes!inner(url_imagem, validade_inicio, validade_fim, mercado_id, mercados!inner(nome))`,
+    { count: opcoes.count ?? "exact" }
+  ).eq("aprovada", true);
+  const produto = termoSeguro($("busca-ofertas").value);
+  const marca = termoSeguro($("busca-marca").value);
+  const dataDe = $("validade-de-filtro").value;
+  const dataAte = $("validade-ate-filtro").value;
+  const precoMinimo = $("preco-minimo-filtro").value;
+  const precoMaximo = $("preco-maximo-filtro").value;
+  if (produto) consulta = consulta.ilike("produto", `%${produto}%`);
+  if (marca) consulta = consulta.ilike("marca", `%${marca}%`);
+  if ($("mercado-filtro").value)
+    consulta = consulta.eq("publicacoes.mercado_id", Number($("mercado-filtro").value));
+  if (dataDe) consulta = consulta.gte("validade_fim", dataDe);
+  if (dataAte) consulta = consulta.lte("validade_inicio", dataAte);
+  if (precoMinimo) consulta = consulta.gte("preco", Number(precoMinimo));
+  if (precoMaximo) consulta = consulta.lte("preco", Number(precoMaximo));
+  return consulta;
+}
+
+function atualizarAcoesSelecao() {
+  const idsPagina = [...$("resultados-edicao").querySelectorAll("[data-selecionar-oferta]")]
+    .map((checkbox) => checkbox.dataset.selecionarOferta);
+  const selecionadosNaPagina = idsPagina.filter((id) => ofertasSelecionadas.has(id)).length;
+  const selecionarPagina = $("selecionar-pagina");
+  selecionarPagina.disabled = idsPagina.length === 0;
+  selecionarPagina.checked = idsPagina.length > 0 && selecionadosNaPagina === idsPagina.length;
+  selecionarPagina.indeterminate = selecionadosNaPagina > 0 && selecionadosNaPagina < idsPagina.length;
+  $("excluir-selecionadas").disabled = ofertasSelecionadas.size === 0;
+  $("excluir-selecionadas").textContent = `Excluir selecionadas (${ofertasSelecionadas.size})`;
+  $("limpar-selecao").disabled = ofertasSelecionadas.size === 0;
+}
+
+async function pesquisarOfertas() {
+  $("resultado-contagem").textContent = "Pesquisando ofertas publicadas...";
+  $("pesquisar-ofertas").disabled = true;
+  const produto = termoSeguro($("busca-ofertas").value);
+  const marca = termoSeguro($("busca-marca").value);
+  const dataDe = $("validade-de-filtro").value;
+  const dataAte = $("validade-ate-filtro").value;
+  const precoMinimo = $("preco-minimo-filtro").value;
+  const precoMaximo = $("preco-maximo-filtro").value;
+  if ((dataDe && dataAte && dataDe > dataAte) ||
+      (precoMinimo && precoMaximo && Number(precoMinimo) > Number(precoMaximo))) {
+    $("resultado-contagem").textContent = "Confira o intervalo de datas e de preços.";
+    $("pesquisar-ofertas").disabled = false;
+    return;
+  }
+
+  const inicio = paginaOfertas * ofertasPorPagina;
+  try {
+    const ordenacao = $("ordenacao-filtro").value;
+    const ordenacaoPorColuna = {
+      recentes: "id",
+      produto: "produto",
+      preco: "preco",
+      validade_fim: "validade_fim"
+    };
+    const consulta = consultaOfertasFiltradas("*").order(ordenacaoPorColuna[ordenacao], {
+      ascending: ordenacao !== "recentes",
+      nullsFirst: false
+    }).range(inicio, inicio + ofertasPorPagina - 1);
+
+    const { data, error, count } = await consulta;
+    if (error) throw new Error(error.message);
+    totalOfertasPesquisadas = count ?? 0;
+    $("resultados-edicao").replaceChildren(...(data ?? []).map(criarOfertaPesquisada));
+    atualizarAcoesSelecao();
+    $("paginacao-edicao").hidden = totalOfertasPesquisadas <= ofertasPorPagina;
+    $("pagina-atual").textContent =
+      `Página ${paginaOfertas + 1} de ${Math.max(1, Math.ceil(totalOfertasPesquisadas / ofertasPorPagina))}`;
+    $("pagina-anterior").disabled = paginaOfertas === 0;
+    $("pagina-proxima").disabled = inicio + ofertasPorPagina >= totalOfertasPesquisadas;
+    $("resultado-contagem").textContent = totalOfertasPesquisadas
+      ? `${totalOfertasPesquisadas} oferta${totalOfertasPesquisadas === 1 ? "" : "s"} encontrada${totalOfertasPesquisadas === 1 ? "" : "s"}.`
+      : "Nenhuma oferta encontrada com esses filtros.";
+  } catch (error) {
+    $("resultado-contagem").textContent = "Não foi possível pesquisar as ofertas.";
+    aviso("Erro na pesquisa: " + error.message);
+  } finally {
+    $("pesquisar-ofertas").disabled = false;
+  }
+}
+
+$("pesquisar-ofertas").onclick = () => {
+  paginaOfertas = 0;
+  pesquisarOfertas();
+};
+$("limpar-filtros").onclick = () => {
+  for (const id of [
+    "busca-ofertas", "busca-marca", "mercado-filtro", "validade-de-filtro",
+    "validade-ate-filtro", "preco-minimo-filtro", "preco-maximo-filtro"
+  ]) $(id).value = "";
+  $("ordenacao-filtro").value = "recentes";
+  paginaOfertas = 0;
+  pesquisarOfertas();
+};
+$("busca-ofertas").onkeydown = $("busca-marca").onkeydown = (event) => {
+  if (event.key === "Enter") {
+    paginaOfertas = 0;
+    pesquisarOfertas();
+  }
+};
+$("pagina-anterior").onclick = () => {
+  if (paginaOfertas > 0) {
+    paginaOfertas -= 1;
+    pesquisarOfertas();
+  }
+};
+$("pagina-proxima").onclick = () => {
+  if ((paginaOfertas + 1) * ofertasPorPagina < totalOfertasPesquisadas) {
+    paginaOfertas += 1;
+    pesquisarOfertas();
+  }
+};
+$("selecionar-pagina").onchange = () => {
+  for (const checkbox of $("resultados-edicao").querySelectorAll("[data-selecionar-oferta]")) {
+    const id = checkbox.dataset.selecionarOferta;
+    checkbox.checked = $("selecionar-pagina").checked;
+    if (checkbox.checked) ofertasSelecionadas.add(id);
+    else ofertasSelecionadas.delete(id);
+  }
+  atualizarAcoesSelecao();
+};
+$("resultados-edicao").onchange = (event) => {
+  const checkbox = event.target.closest("input[data-selecionar-oferta]");
+  if (!checkbox) return;
+  if (checkbox.checked) ofertasSelecionadas.add(checkbox.dataset.selecionarOferta);
+  else ofertasSelecionadas.delete(checkbox.dataset.selecionarOferta);
+  atualizarAcoesSelecao();
+};
+$("limpar-selecao").onclick = () => {
+  ofertasSelecionadas.clear();
+  $("resultados-edicao").querySelectorAll("[data-selecionar-oferta]")
+    .forEach((checkbox) => { checkbox.checked = false; });
+  atualizarAcoesSelecao();
+};
+
+async function excluirIds(ids) {
+  const excluidas = [];
+  for (let inicio = 0; inicio < ids.length; inicio += 100) {
+    const lote = ids.slice(inicio, inicio + 100);
+    const { data, error } = await db.from("ofertas").delete()
+      .in("id", lote).eq("aprovada", true).select("id");
+    if (error) {
+      const falha = new Error(error.message);
+      falha.excluidas = excluidas;
+      throw falha;
+    }
+    const removidas = (data ?? []).map((oferta) => String(oferta.id));
+    excluidas.push(...removidas);
+    if (removidas.length !== lote.length) {
+      const falha = new Error("Nem todas as ofertas selecionadas puderam ser excluídas.");
+      falha.excluidas = excluidas;
+      throw falha;
+    }
+  }
+  return excluidas;
+}
+
+async function concluirExclusao(ids, mensagem) {
+  for (const id of ids) ofertasSelecionadas.delete(String(id));
+  paginaOfertas = Math.min(
+    paginaOfertas,
+    Math.max(0, Math.ceil(Math.max(0, totalOfertasPesquisadas - ids.length) / ofertasPorPagina) - 1)
+  );
+  await pesquisarOfertas();
+  atualizarAcoesSelecao();
+  aviso(mensagem);
+}
+
+$("excluir-selecionadas").onclick = async () => {
+  const ids = [...ofertasSelecionadas];
+  if (!ids.length) return;
+  if (!confirm(`Excluir permanentemente ${ids.length} oferta${ids.length === 1 ? "" : "s"} selecionada${ids.length === 1 ? "" : "s"}?`)) return;
+  $("excluir-selecionadas").disabled = true;
+  try {
+    const excluidas = await excluirIds(ids);
+    await concluirExclusao(excluidas, `${excluidas.length} oferta${excluidas.length === 1 ? "" : "s"} excluída${excluidas.length === 1 ? "" : "s"}.`);
+  } catch (error) {
+    const excluidas = error.excluidas ?? [];
+    await concluirExclusao(excluidas, excluidas.length
+      ? `${excluidas.length} oferta${excluidas.length === 1 ? "" : "s"} excluída${excluidas.length === 1 ? "" : "s"} antes de ocorrer um erro. Confira a seleção e tente novamente.`
+      : "Não foi possível excluir as ofertas: " + error.message);
+  } finally {
+    atualizarAcoesSelecao();
+  }
+};
+
+$("excluir-periodo").onclick = async () => {
+  const dataDe = $("validade-de-filtro").value;
+  const dataAte = $("validade-ate-filtro").value;
+  const precoMinimo = $("preco-minimo-filtro").value;
+  const precoMaximo = $("preco-maximo-filtro").value;
+  if (!dataDe && !dataAte)
+    return aviso("Informe pelo menos uma data de validade antes de excluir ofertas pelos filtros.");
+  if ((dataDe && dataAte && dataDe > dataAte) ||
+      (precoMinimo && precoMaximo && Number(precoMinimo) > Number(precoMaximo)))
+    return aviso("Confira o intervalo de datas e de preços antes de excluir.");
+
+  $("excluir-periodo").disabled = true;
+  try {
+    const ids = [];
+    let total = 0;
+    for (let inicio = 0; ; inicio += 500) {
+      const { data, error, count } = await consultaOfertasFiltradas("id", { count: "exact" })
+        .range(inicio, inicio + 499);
+      if (error) throw new Error(error.message);
+      if (inicio === 0) total = count ?? 0;
+      ids.push(...(data ?? []).map((oferta) => String(oferta.id)));
+      if (ids.length >= total || !data?.length) break;
+    }
+    if (!ids.length) {
+      aviso("Nenhuma oferta corresponde aos filtros atuais.");
+      return;
+    }
+    const periodo = dataDe && dataAte
+      ? `entre ${dataDe} e ${dataAte}`
+      : dataDe ? `a partir de ${dataDe}` : `até ${dataAte}`;
+    const detalhes = "A validade das ofertas deve cruzar o intervalo informado. Os demais filtros ativos também serão aplicados.";
+    if (!confirm(`Excluir permanentemente ${ids.length} oferta${ids.length === 1 ? "" : "s"} com validade ${periodo}?\n\n${detalhes}`)) return;
+    const excluidas = await excluirIds(ids);
+    await concluirExclusao(excluidas, `${excluidas.length} oferta${excluidas.length === 1 ? "" : "s"} excluída${excluidas.length === 1 ? "" : "s"} pelos filtros.`);
+  } catch (error) {
+    const excluidas = error.excluidas ?? [];
+    if (excluidas.length) {
+      await concluirExclusao(excluidas, `${excluidas.length} oferta${excluidas.length === 1 ? "" : "s"} excluída${excluidas.length === 1 ? "" : "s"} antes de ocorrer um erro. Confira os resultados e tente novamente.`);
+    } else {
+      aviso("Não foi possível excluir as ofertas: " + error.message);
+    }
+  } finally {
+    $("excluir-periodo").disabled = false;
+  }
+};
+
+$("resultados-edicao").onclick = async (event) => {
+  const botaoExcluir = event.target.closest("button[data-excluir-oferta]");
+  if (botaoExcluir) {
+    const id = botaoExcluir.dataset.excluirOferta;
+    const oferta = botaoExcluir.closest(".oferta-pesquisa");
+    const produto = oferta.querySelector('[name="produto"]').value.trim();
+    if (!confirm(`Excluir permanentemente a oferta “${produto}”?`)) return;
+    botaoExcluir.disabled = true;
+    try {
+      const excluidas = await excluirIds([id]);
+      await concluirExclusao(excluidas, "Oferta excluída.");
+    } catch (error) {
+      const excluidas = error.excluidas ?? [];
+      if (excluidas.length) await concluirExclusao(excluidas, "Oferta excluída.");
+      else aviso("Não foi possível excluir a oferta: " + error.message);
+    }
+    return;
+  }
+  const botao = event.target.closest("button[data-salvar-oferta]");
+  if (!botao) return;
+  const cartao = botao.closest(".oferta-pesquisa");
+  const campos = Object.fromEntries(
+    [...cartao.querySelectorAll("[name]")].map((campo) => [campo.name, campo])
+  );
+  if (!campos.produto.reportValidity() || !campos.preco.reportValidity()) return;
+  const quantidadeTexto = campos.quantidade.value.trim();
+  const quantidade = quantidadeTexto ? Number(quantidadeTexto) : null;
+  if (quantidade !== null && (!Number.isFinite(quantidade) || quantidade <= 0))
+    return aviso("A quantidade deve ser maior que zero.");
+  const inicio = campos.validade_inicio.value;
+  const fim = campos.validade_fim.value;
+  if (Boolean(inicio) !== Boolean(fim) || (inicio && fim < inicio))
+    return aviso("Preencha as duas datas do período e confira a ordem.");
+
+  botao.disabled = true;
+  try {
+    const { data, error } = await db.from("ofertas").update({
+      produto: campos.produto.value.trim(),
+      marca: campos.marca.value.trim() || null,
+      quantidade,
+      unidade: campos.unidade.value || null,
+      preco: Number(campos.preco.value),
+      preco_por: campos.preco_por.value,
+      validade_inicio: inicio || null,
+      validade_fim: fim || null
+    }).eq("id", Number(botao.dataset.salvarOferta)).select("id");
+    if (error) throw new Error(error.message);
+    if (!data?.length) throw new Error("Sem permissão para alterar esta oferta.");
+    await pesquisarOfertas();
+    aviso("Oferta salva. A situação de aprovação não foi alterada.");
+  } catch (error) {
+    aviso("Não foi possível salvar: " + error.message);
+  } finally {
+    botao.disabled = false;
+  }
+};
 
 $("publicar").onclick = async () => {
   const inicio = $("inicio").value, fim = $("fim").value;
@@ -290,7 +901,8 @@ $("publicar").onclick = async () => {
   $("publicar").disabled = false;
   const falha = respostas.find((r) => r.error || !r.data.length);
   if (falha) return aviso("Alguma oferta não foi salva: " + (falha.error?.message ?? "sem permissão"));
-  carregar();
+  await carregarPendentes();
+  await atualizarContadores();
 };
 </script>
 </body>
